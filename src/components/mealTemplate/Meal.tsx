@@ -1,23 +1,108 @@
 import React from "react";
-import { Carrot } from "lucide-react";
+import { Carrot, Cherry, Fish, Utensils } from 'lucide-react';
 
-const Meal = ({ meal }: { meal: string }) => {
+type FoodType = 'veg' | 'fish' | 'meat' | 'dessert';
+type CuisineOrigin = 'korean' | 'japanese' | 'indian' | 'italian' | 'mexican' | 'chinese' | 'thai' | 'mediterranean' | 'american' | 'other';
+
+interface FoodCardProps {
+  name: string;
+  type: FoodType;
+  origin?: CuisineOrigin;
+  description?: string;
+  ingredients?: string[];
+  preparation?: string;
+  price?: number;
+  calories?: number;
+
+}
+
+const Meal = ({ meal }: { meal: FoodCardProps }) => {
   const truncateText = (text: string, maxLength: number) =>
     text.length > maxLength ? text.slice(0, maxLength) + "..." : text;
 
+  const getIcon = (type: FoodType) => {
+    switch (type) {
+      case 'veg':
+        return <Carrot className="h-4 w-4" />;
+      case 'fish':
+        return <Fish className="h-4 w-4" />;
+      case 'meat':
+        return <Utensils className="h-4 w-4" />;
+      case 'dessert':
+        return <Cherry className="h-4 w-4" />;
+      default:
+        return null;
+    }
+  };
+
+  const getTypeColor = (type: FoodType) => {
+    switch (type) {
+      case 'veg':
+        return 'bg-matcha-100 text-matcha-700';
+      case 'fish':
+        return 'bg-blue-100 text-blue-700';
+      case 'meat':
+        return 'bg-amber-100 text-amber-700';
+      case 'dessert':
+        return 'bg-sakura-100 text-sakura-700';
+      default:
+        return '';
+    }
+  };
+
+  const getOriginTag = (origin?: CuisineOrigin) => {
+    if (!origin || origin === 'other') return null;
+
+    const originColors: Record<CuisineOrigin, string> = {
+      korean: 'bg-blue-50 text-blue-500',
+      japanese: 'bg-red-50 text-red-500',
+      indian: 'bg-orange-50 text-orange-500',
+      italian: 'bg-green-50 text-green-500',
+      mexican: 'bg-yellow-50 text-yellow-500',
+      chinese: 'bg-purple-50 text-purple-500',
+      thai: 'bg-pink-50 text-pink-500',
+      mediterranean: 'bg-teal-50 text-teal-500',
+      american: 'bg-slate-50 text-slate-500',
+      other: '',
+    };
+
+    const originLabels: Record<CuisineOrigin, string> = {
+      korean: 'KR',
+      japanese: 'JP',
+      indian: 'IN',
+      italian: 'IT',
+      mexican: 'MX',
+      chinese: 'CN',
+      thai: 'TH',
+      mediterranean: 'MED',
+      american: 'US',
+      other: '',
+    };
+
+    return (
+      <span className={`${originColors[origin]} ml-1 px-2 py-1 rounded-full text-xs`}>
+        {originLabels[origin]}
+      </span>
+    );
+  };
+
   return (
     <div
-      className="
-        w-40 h-25 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col p-2 pb-4 pl-3
-        hover:scale-102 hover:shadow-2xs4
+      className="w-40 h-30 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col p-2 pb-4 pl-3 
+        hover:scale-102 hover:shadow-2xs
         duration-200 items-start justify-center text-left"
     >
-      <div className="inline-flex gap-1">
-        <div className="bg-green-100 rounded-full p-1 text-[0.7rem] inline-flex"><Carrot className="align-middle" color="#123123" size={16} /> veg</div>
-        <div className="bg-red-300 rounded-full p-1 text-[0.7rem]">JP</div>
+      <div className="inline-flex gap-1 items-center">
+        <div className={`rounded-full p-1 text-[0.7rem] inline-flex gap-0.5 ${getTypeColor(meal.type)}`}>
+          {getIcon(meal.type)}
+          {meal.type}
+        </div>
+        {getOriginTag(meal.origin)}
       </div>
-      {meal}
-      <p className="text-[#696969] overflow-hidden text-ellipsis text-[0.7rem]">{ truncateText("Lorem ipsum, dolor sit amet consectetur adipisicing elit. Itaque neque atque hic", 22) }</p>
+      <p className="font-normal text-sm text-[0.9rem]">{meal.name}</p>
+      <p className="text-[#696969] max-w-fit overflow-hidden text-ellipsis text-[0.7rem]">
+        {truncateText(meal.description || "", 35)}
+      </p>
     </div>
   );
 };

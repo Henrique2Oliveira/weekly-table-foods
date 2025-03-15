@@ -16,6 +16,7 @@ interface FoodCardProps {
 
 }
 
+
 const Meal = ({ meal }: { meal: FoodCardProps }) => {
   const truncateText = (text: string, maxLength: number) =>
     text.length > maxLength ? text.slice(0, maxLength) + "..." : text;
@@ -88,12 +89,12 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
 
   return (
     <div
-      className="w-40 h-30 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col p-2 pb-4 pl-3 
-        hover:scale-102 hover:shadow-2xs
-        duration-200 items-start justify-center text-left"
+      className="w-40 h-28 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
+        hover:shadow-2xs
+        duration-200  text-left"
     >
       <div className="inline-flex gap-1 items-center">
-        <div className={`rounded-full p-1 text-[0.7rem] inline-flex gap-0.5 ${getTypeColor(meal.type)}`}>
+        <div className={`rounded-full p-1 px-2 text-[0.7rem] inline-flex gap-0.5 ${getTypeColor(meal.type)}`}>
           {getIcon(meal.type)}
           {meal.type}
         </div>

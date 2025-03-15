@@ -3,7 +3,7 @@ import { UtensilsCrossed } from 'lucide-react';
 
 const Navbar = () => {
   return (
-    <header className='w-full flex flex-row justify-center gap-3 p-9 bg-[#f6f6f6] border-b-2 md:justify-start'>
+    <header className='w-full flex flex-row justify-center gap-3 p-9 bg-[#f6f6f6] md:justify-start'>
       <UtensilsCrossed color='#EA4C7A' className='w-12 h-12' />
       <div className='flex flex-col align-baseline'>
         <h1 className='font-bold text-3xl'>Weekly Table Foods</h1>

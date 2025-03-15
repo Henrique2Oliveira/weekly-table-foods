@@ -89,12 +89,12 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
 
   return (
     <div
-      className="w-40 h-28 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
+      className="relative w-40 h-28 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
         hover:shadow-2xs
         duration-200  text-left"
     >
       <div className="inline-flex gap-1 items-center">
-        <div className={`rounded-full p-1 px-2 text-[0.7rem] inline-flex gap-0.5 ${getTypeColor(meal.type)}`}>
+        <div className={`rounded-full p-1 px-2 text-[0.8rem] inline-flex gap-0.5 ${getTypeColor(meal.type)}`}>
           {getIcon(meal.type)}
           {meal.type}
         </div>

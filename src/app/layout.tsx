@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Jua } from "next/font/google";
 import Navbar from "@/components/navbar/Navbar";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner"
+import Footer from "@/components/footer/Footer";
+
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -33,6 +36,8 @@ export default function RootLayout({
       <body className={`${jua.className} antialiased`}>
         <Navbar />
         {children}
+        <Toaster />
+        <Footer />
       </body>
     </html>
   );

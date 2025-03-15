@@ -1,13 +1,17 @@
 import Container from "@/components/containerProps/Container";
+import FeedbackForm from "@/components/feedbackForum/FeedbackForum";
 import Hero from "@/components/hero/Hero";
 import Table from "@/components/table/Table";
+import TableTitleDate from "@/components/tableTitleDate/TableTitleDate";
 
 export default function Home() {
   return (
     <div className="flex justify-center flex-col gap-1 min-h-screen ">
       <Container>
         <Hero />
+        <TableTitleDate />
         <Table />
+        <FeedbackForm />
       </Container>
     </div>
   );

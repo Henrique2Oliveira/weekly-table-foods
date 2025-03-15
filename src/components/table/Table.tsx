@@ -31,26 +31,6 @@ const getRandomMeal = (category: keyof typeof foodData): FoodCardProps => {
 
 const Table = () => {
 
-  const formatDate = (date: Date) => {
-    const options: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric' };
-    return date.toLocaleDateString('en-US', options);
-  };
-
-  // Function to get the 7 days starting from today
-  const getNext7Days = () => {
-    const days = [];
-    const today = new Date();
-    for (let i = 0; i < 7; i++) {
-      const day = new Date(today);
-      day.setDate(today.getDate() + i);
-      days.push(formatDate(day));
-    }
-    return days;
-  };
-
-  // Get the 7 days
-  const dataOfThePlanner = getNext7Days();
-
   // Generate initial weekly meal plan
   const [weeklyMealPlan, setWeeklyMealPlan] = useState(
     daysOfTheWeek.map(() => ({
@@ -102,11 +82,7 @@ const Table = () => {
     }
   };
   return (
-    <div className="print-table mx-15">
-      <div className="flex flex-row justify-between">
-        <p className="text-2xl">My Meal Plan</p>
-        <data className="rounded-4xl bg-[#F5EFE9] text-[#6b562b] py-2 px-4">{dataOfThePlanner[0]} - {dataOfThePlanner[6]}</data>
-      </div>
+    <div className="print-table">
 
       <div className="max-w-[80vw] mx-auto overflow-x-auto">
         <table className="mx-auto my-5 max-w-1">

@@ -9,11 +9,7 @@ if (!MONGO_URI) {
 
 const connectDB = async (): Promise<void> => {
   try {
-    await mongoose.connect(MONGO_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    } as mongoose.ConnectOptions);
-    console.log("MongoDB Connected...");
+    await mongoose.connect(process.env.DATABASE_URL as string);
   } catch (error) {
     console.error("MongoDB Connection Error:", error);
     process.exit(1);

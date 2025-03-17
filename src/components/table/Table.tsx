@@ -1,89 +1,99 @@
-"use client"; // Required for interactivity in Next.js
+"use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Meal from "@/components/mealTemplate/Meal";
-import { foodData } from "@/db/db";
-import Link from "next/link";
 
 const daysOfTheWeek: string[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-
 type FoodType = 'veg' | 'fish' | 'meat' | 'dessert';
 type CuisineOrigin = 'korean' | 'japanese' | 'indian' | 'italian' | 'mexican' | 'chinese' | 'thai' | 'mediterranean' | 'american' | 'other';
 
 interface FoodCardProps {
   name: string;
   type: FoodType;
+  breakfast: boolean;
   origin?: CuisineOrigin;
-  description?: string;
-  ingredients?: string[];
-  preparation?: string;
-  price?: number;
-  calories?: number;
+  description: string;
+  ingredients: string[];
+  preparation: string;
+  price: number;
+  calories: number;
 }
 
-// Function to get a random meal from a specific category
-const getRandomMeal = (category: keyof typeof foodData): FoodCardProps => {
-  const meals = foodData[category] as FoodCardProps[];
-  return meals[Math.floor(Math.random() * meals.length)];
+const getRandomMeal = async (category: "breakfast" | "lunch" | "dinner"): Promise<FoodCardProps | null> => {
+  try {
+    const response = await fetch(`/api/food?type=${category}`);
+    if (!response.ok) {
+      throw new Error("Failed to fetch meal");
+    }
+    return await response.json();
+  } catch (error) {
+    console.error("Error fetching meal:", error);
+    return null;
+  }
 };
 
-
 const Table = () => {
+  const [weeklyMealPlan, setWeeklyMealPlan] = useState<{
+    breakfast: FoodCardProps | null;
+    lunch: FoodCardProps | null;
+    dinner: FoodCardProps | null;
+  }[]>(daysOfTheWeek.map(() => ({
+    breakfast: null,
+    lunch: null,
+    dinner: null,
+  })));
 
-  // Generate initial weekly meal plan
-  const [weeklyMealPlan, setWeeklyMealPlan] = useState(
-    daysOfTheWeek.map(() => ({
-      breakfast: getRandomMeal("breakfast"),
-      lunch: getRandomMeal("lunch"),
-      dinner: getRandomMeal("dinner"),
-    }))
-  );
+  const [loadingMeals, setLoadingMeals] = useState<{ [key: string]: boolean }>({});
 
-  // Function to change all meals of a specific day
-  const handleDayClick = (dayIndex: number) => {
+  useEffect(() => {
+    const fetchMeals = async () => {
+      const newPlan = await Promise.all(
+        daysOfTheWeek.map(async () => ({
+          breakfast: await getRandomMeal("breakfast"),
+          lunch: await getRandomMeal("lunch"),
+          dinner: await getRandomMeal("dinner"),
+        }))
+      );
+      setWeeklyMealPlan(newPlan);
+    };
+
+    fetchMeals();
+  }, []);
+
+  const handleMealClick = async (dayIndex: number, mealType: "breakfast" | "lunch" | "dinner") => {
+    const key = `${dayIndex}-${mealType}`;
+    if (loadingMeals[key]) return; // Prevent further clicks if it's loading
+
+    // Set loading state
+    setLoadingMeals((prevState) => ({ ...prevState, [key]: true }));
+
+    const newMeal = await getRandomMeal(mealType);
+
     setWeeklyMealPlan((prevPlan) =>
       prevPlan.map((dayPlan, index) =>
-        index === dayIndex
-          ? {
-            breakfast: getRandomMeal("breakfast"),
-            lunch: getRandomMeal("lunch"),
-            dinner: getRandomMeal("dinner"),
-          }
-          : dayPlan
+        index === dayIndex ? { ...dayPlan, [mealType]: newMeal } : dayPlan
       )
     );
+
+    // Reset loading state after meal is fetched
+    setLoadingMeals((prevState) => ({ ...prevState, [key]: false }));
   };
 
-  // Function to change a single meal when clicking on a meal cell
-  const handleMealClick = (dayIndex: number, mealType: "breakfast" | "lunch" | "dinner") => {
-    setWeeklyMealPlan((prevPlan) =>
-      prevPlan.map((dayPlan, index) =>
-        index === dayIndex
-          ? { ...dayPlan, [mealType]: getRandomMeal(mealType) }
-          : dayPlan
-      )
-    );
-  };
-
-  // Function to print just the table
   const handlePrint = (): void => {
-    // Get the table content
     const printContent = document.querySelector(".print-table") as HTMLElement;
-    const newWindow = window.open('', '_blank'); // Open a new window for the print dialog
-
-    // Write the content of the table to the new window
+    const newWindow = window.open('', '_blank');
     if (printContent && newWindow) {
       newWindow.document.write('<html><head><title>Print</title><style>body{font-family: Arial, sans-serif;}table{width: 100%; border-collapse: collapse;}td, th{border: 1px solid #ddd; padding: 8px; text-align: left;}</style></head><body>');
-      newWindow.document.write(printContent.innerHTML); // Add the table content to the new window
+      newWindow.document.write(printContent.innerHTML);
       newWindow.document.write('</body></html>');
-      newWindow.document.close(); // Close the document
-      newWindow.print(); // Trigger the print dialog
+      newWindow.document.close();
+      newWindow.print();
     }
   };
+
   return (
     <div className="print-table">
-
       <div className="max-w-[80vw] mx-auto overflow-x-auto">
         <table className="mx-auto my-5 max-w-1">
           <thead>
@@ -92,8 +102,7 @@ const Table = () => {
               {daysOfTheWeek.map((day, index) => (
                 <th
                   key={index}
-                  className="p-4 font-light text-center text-[#273D2C] hover:bg-[#e0f2e0] hover:cursor-pointer transition-colors"
-                  onClick={() => handleDayClick(index)}
+                  className="p-4 font-light text-center text-[#273D2C] hover:bg-[#e0f2e0] focus:bg-[#5a855a] hover:cursor-pointer transition-colors"
                 >
                   {day}
                 </th>
@@ -106,40 +115,44 @@ const Table = () => {
                 <td className="bg-[#F9F8F6] border-b-1 p-4 font-medium">
                   {mealType.charAt(0).toUpperCase() + mealType.slice(1)}
                 </td>
-                {weeklyMealPlan.map((dayPlan, colIndex) => (
-                  <td
-                    key={colIndex}
-                    className="relative border-b-1 p-2 text-center hover:bg-[#f7f7f7] hover:cursor-pointer transition-colors"
-                    onClick={() => handleMealClick(colIndex, mealType as "breakfast" | "lunch" | "dinner")}
-                  >
-                    <motion.div
-                      className="group"
-                      key={dayPlan[mealType as keyof typeof dayPlan].name} // Triggers animation when the meal changes
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      transition={{ duration: 0.3 }}
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.8 }}
+                {weeklyMealPlan.map((dayPlan, colIndex) => {
+                  const meal = dayPlan[mealType as keyof typeof dayPlan];
+                  const isLoading = loadingMeals[`${colIndex}-${mealType}`];
+
+                  return (
+                    <td
+                      key={colIndex}
+                      className="relative border-b-1 p-2 text-center hover:bg-[#f7f7f7] hover:cursor-pointer transition-colors"
+                      onClick={() => handleMealClick(colIndex, mealType as "breakfast" | "lunch" | "dinner")}
                     >
-                      <div className="absolute bottom-0 right-2 z-5 text-[0.7rem] p-1 rounded-b-lg hover:underline opacity-0 group-hover:opacity-100 duration-75">
-                        <Link target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${dayPlan[mealType as keyof typeof dayPlan].name}`}>How to?</Link>
-                      </div>
-                      <Meal meal={dayPlan[mealType as keyof typeof dayPlan]} />
-                    </motion.div>
-                  </td>
-                ))}
+                      <motion.div
+                        className="group"
+                        key={meal?.name || `${mealType}-${colIndex}`}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.9 }}
+                        transition={{ duration: 0.3 }}
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.8 }}
+                      >
+                        {isLoading ? (
+                          <div className="text-center">Loading...</div> // You can replace this with a spinner
+                        ) : (
+                          <Meal meal={meal || { name: "Loading...", type: "veg" }} />
+                        )}
+                      </motion.div>
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {/* Buttons for Download and Print */}
       <div className="flex justify-center mt-4 gap-4">
-
         <button
           onClick={handlePrint}
-          className=" py-2 px-4 rounded-full border-1 border-[#cfcfcf] hover:bg-[#eaeaea] text-[#363636] cursor-pointer transition"
+          className="py-2 px-4 rounded-full border-1 border-[#cfcfcf] hover:bg-[#eaeaea] text-[#363636] cursor-pointer transition"
         >
           Print Plan
         </button>

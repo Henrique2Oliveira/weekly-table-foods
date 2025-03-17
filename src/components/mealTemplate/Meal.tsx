@@ -1,5 +1,6 @@
 import React from "react";
 import { Carrot, Cherry, Fish, Utensils } from 'lucide-react';
+import Link from "next/link";
 
 type FoodType = 'veg' | 'fish' | 'meat' | 'dessert';
 type CuisineOrigin = 'korean' | 'japanese' | 'indian' | 'italian' | 'mexican' | 'chinese' | 'thai' | 'mediterranean' | 'american' | 'other';
@@ -93,6 +94,11 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
         hover:shadow-2xs
         duration-200  text-left"
     >
+      <div className="absolute bottom-0 right-2 z-5 text-[0.7rem] p-1 rounded-b-lg hover:underline opacity-0 group-hover:opacity-100 duration-75">
+        <Link className="text-gray-500 hover:text-black" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}>
+          How to?
+        </Link>
+      </div>
       <div className="inline-flex gap-1 items-center">
         <div className={`rounded-full p-1 px-2 text-[0.8rem] inline-flex gap-0.5 ${getTypeColor(meal.type)}`}>
           {getIcon(meal.type)}
@@ -100,7 +106,7 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
         </div>
         {getOriginTag(meal.origin)}
       </div>
-      <p className="font-normal text-sm text-[0.9rem]">{meal.name}</p>
+      <p className="font-normal text-[0.8rem]">{meal.name}</p>
       <p className="text-[#696969] max-w-fit overflow-hidden text-ellipsis text-[0.7rem]">
         {truncateText(meal.description || "", 35)}
       </p>

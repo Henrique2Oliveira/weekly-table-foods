@@ -10,7 +10,7 @@ const FeedbackForm: React.FC = () => {
   const [feedback, setFeedback] = useState('');
   const [sentiment, setSentiment] = useState<'positive' | 'negative' | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!feedback.trim()) {
@@ -20,16 +20,30 @@ const FeedbackForm: React.FC = () => {
       return;
     }
 
-    // In a real app, you would send this data to a server
-    console.log({ feedback, sentiment });
+    try {
+      const response = await fetch("/api/send-feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ feedback, sentiment }),
+      });
 
-    toast("Thank you for your feedback!", {
-      description: "We appreciate your input and will consider it for future updates.",
-    });
+      const data = await response.json();
 
-    // Reset form
-    setFeedback('');
-    setSentiment(null);
+      if (response.ok) {
+        toast("Thank you for your feedback!", {
+          description: "We appreciate your input and will consider it for future updates.",
+        });
+
+        setFeedback("");
+        setSentiment(null);
+      } else {
+        throw new Error(data.message);
+      }
+    } catch (error) {
+      toast("Error sending feedback", {
+        description: `Please try again later. error:${error}`,
+      });
+    }
   };
 
   return (

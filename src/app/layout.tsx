@@ -5,16 +5,6 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner"
 import Footer from "@/components/footer/Footer";
 
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
-
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
-
 const jua = Jua({
   variable: "--font-jua",
   weight: '400',
@@ -60,6 +50,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${jua.className} antialiased`}>
         <Navbar />
+
         {children}
         <Toaster />
         <Footer />

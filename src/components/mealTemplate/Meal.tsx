@@ -1,20 +1,6 @@
 import React from "react";
 import { Carrot, Cherry, Fish, Utensils } from 'lucide-react';
-
-type FoodType = 'veg' | 'fish' | 'meat' | 'dessert';
-type CuisineOrigin = 'korean' | 'japanese' | 'indian' | 'italian' | 'mexican' | 'chinese' | 'thai' | 'mediterranean' | 'american' | 'spanish' | 'greek' | 'portuguese' | 'other';
-
-interface FoodCardProps {
-  name: string;
-  type: FoodType;
-  origin?: CuisineOrigin;
-  description?: string;
-  ingredients?: string[];
-  preparation?: string;
-  price?: number;
-  calories?: number;
-
-}
+import { FoodCardProps, FoodType, CuisineOrigin } from '@/utils/types';
 
 
 const Meal = ({ meal }: { meal: FoodCardProps }) => {

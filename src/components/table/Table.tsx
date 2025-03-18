@@ -6,22 +6,9 @@ import Meal from "@/components/mealTemplate/Meal";
 import { toast } from "sonner";
 import Link from "next/link";
 // import { Checkbox } from "@/components/ui/checkbox"
+import { FoodCardProps } from '@/utils/types';
 
 const daysOfTheWeek: string[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-type FoodType = 'veg' | 'fish' | 'meat' | 'dessert';
-type CuisineOrigin = 'korean' | 'japanese' | 'indian' | 'italian' | 'mexican' | 'chinese' | 'thai' | 'mediterranean' | 'american' | 'spanish' | 'greek' | 'portuguese' | 'other';
-
-interface FoodCardProps {
-  name: string;
-  type: FoodType;
-  breakfast: boolean;
-  origin?: CuisineOrigin;
-  description: string;
-  ingredients: string[];
-  preparation: string;
-  price: number;
-  calories: number;
-}
 
 const getMultipleMeals = async (category: "breakfast" | "lunch" | "dinner", size: number): Promise<FoodCardProps[]> => {
   try {
@@ -121,6 +108,7 @@ const Table = () => {
   //   return total + breakfastPrice + lunchPrice + dinnerPrice;
   // }, 0);
 
+
   useEffect(() => {
     loadSavedPlan();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -171,7 +159,8 @@ const Table = () => {
                           <div className="text-center">Loading...</div>
                         ) : (
                           <div onClick={() => handleMealClick(colIndex, mealType as "breakfast" | "lunch" | "dinner")}>
-                            <Meal meal={meal || { name: "Loading...", type: "veg" }} />
+                            <Meal meal={meal as FoodCardProps || { name: "Loading your meal...", type: "veg", description: "Fresh ingredients are being prepared..." }
+} />
                           </div>
                         )}
                         <div className="absolute bottom-2 right-4 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
@@ -188,7 +177,7 @@ const Table = () => {
             ))}
 
             {/* Total Calories Row */}
-            <tr className="font-medium">
+            {/* <tr className="font-medium">
               <td className="sm:bg-[#F9F8F6] bg-[#ffffff]  p-0 sm:p-4 text-left sm:whitespace-nowrap sm:rotate-0 ">Total Calories</td>
               {weeklyMealPlan.map((dayPlan, colIndex) => {
                 const totalCalories =
@@ -202,7 +191,7 @@ const Table = () => {
                   </td>
                 );
               })}
-            </tr>
+            </tr> */}
           </tbody>
         </table>
       </div>

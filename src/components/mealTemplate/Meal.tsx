@@ -90,11 +90,11 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
 
   return (
     <div
-      className="relative w-40 h-28 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
+      className="relative w-33 h-43 sm:h-33 sm:w-40 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
         hover:shadow-2xs
         duration-200  text-left"
     >
-      <div className="absolute bottom-0 right-2 z-5 text-[0.7rem] p-1 rounded-b-lg hover:underline opacity-0 group-hover:opacity-100 duration-75">
+      <div className="absolute bottom-0 right-2 z-5 text-[0.8rem] sm:text-[0.7rem] p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
         <Link className="text-gray-500 hover:text-black" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}>
           How to?
         </Link>
@@ -108,7 +108,7 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
       </div>
       <p className="font-normal text-[0.8rem]">{meal.name}</p>
       <p className="text-[#696969] max-w-fit overflow-hidden text-ellipsis text-[0.7rem]">
-        {truncateText(meal.description || "", 35)}
+        {truncateText(meal.description || "", 45)}
       </p>
     </div>
   );

@@ -8,25 +8,30 @@ export async function GET(req: NextRequest) {
 
   try {
     const { searchParams } = new URL(req.url);
-    const type = searchParams.get('type'); // "breakfast", "lunch", or "dinner"
+    const type = searchParams.get("type"); // "breakfast", "lunch", or "dinner"
+    const size = parseInt(searchParams.get("size") || "1", 10); // Get the sample size
 
     if (!type || !["breakfast", "lunch", "dinner"].includes(type)) {
       return NextResponse.json({ error: "Invalid meal type." }, { status: 400 });
     }
 
+    if (isNaN(size) || (size < 1 || size >= 15)) {
+      return NextResponse.json({ error: "Invalid sample size." }, { status: 400 });
+    }
+
     const isBreakfast = type === "breakfast";
 
-    // Query meals based on breakfast status
+    // Query meals based on breakfast status with dynamic sample size
     const meals = await Food.aggregate([
       { $match: { breakfast: isBreakfast } },
-      { $sample: { size: 1 } } // Get one random meal
+      { $sample: { size } }, // Get the requested sample size
     ]);
 
     if (!meals.length) {
       return NextResponse.json({ error: "No meals found." }, { status: 404 });
     }
 
-    return NextResponse.json(meals[0], { status: 200 }); // Return the random meal
+    return NextResponse.json(meals, { status: 200 }); // Return the random meals
   } catch (error) {
     console.error("Error fetching meal:", error);
     return NextResponse.json({ error: "Internal server error." }, { status: 500 });

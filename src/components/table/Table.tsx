@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Meal from "@/components/mealTemplate/Meal";
+import { toast } from "sonner";
 
 const daysOfTheWeek: string[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 type FoodType = 'veg' | 'fish' | 'meat' | 'dessert';
@@ -20,80 +21,87 @@ interface FoodCardProps {
   calories: number;
 }
 
-const getRandomMeal = async (category: "breakfast" | "lunch" | "dinner"): Promise<FoodCardProps | null> => {
+const getMultipleMeals = async (category: "breakfast" | "lunch" | "dinner", size: number): Promise<FoodCardProps[]> => {
   try {
-    const response = await fetch(`/api/food?type=${category}`);
+    const response = await fetch(`/api/food?type=${category}&size=${size}`);
     if (!response.ok) {
-      throw new Error("Failed to fetch meal");
+      throw new Error("Failed to fetch meals");
     }
     return await response.json();
   } catch (error) {
-    console.error("Error fetching meal:", error);
-    return null;
+    console.error(`Error fetching ${category} meals:`, error);
+    return Array(size).fill(null);
   }
 };
 
 const Table = () => {
-  const [weeklyMealPlan, setWeeklyMealPlan] = useState<{
-    breakfast: FoodCardProps | null;
-    lunch: FoodCardProps | null;
-    dinner: FoodCardProps | null;
-  }[]>(daysOfTheWeek.map(() => ({
-    breakfast: null,
-    lunch: null,
-    dinner: null,
-  })));
+  const [weeklyMealPlan, setWeeklyMealPlan] = useState<
+    { breakfast: FoodCardProps | null; lunch: FoodCardProps | null; dinner: FoodCardProps | null }[]
+  >(
+    daysOfTheWeek.map(() => ({
+      breakfast: null,
+      lunch: null,
+      dinner: null,
+    }))
+  );
 
   const [loadingMeals, setLoadingMeals] = useState<{ [key: string]: boolean }>({});
 
-  useEffect(() => {
-    const fetchMeals = async () => {
-      const newPlan = await Promise.all(
-        daysOfTheWeek.map(async () => ({
-          breakfast: await getRandomMeal("breakfast"),
-          lunch: await getRandomMeal("lunch"),
-          dinner: await getRandomMeal("dinner"),
-        }))
-      );
-      setWeeklyMealPlan(newPlan);
-    };
+  const fetchMeals = async () => {
+    const [breakfasts, others] = await Promise.all([
+      getMultipleMeals("breakfast", 7),
+      getMultipleMeals("lunch", 14),
+    ]);
 
-    fetchMeals();
-  }, []);
+    setWeeklyMealPlan(
+      daysOfTheWeek.map((_, index) => ({
+        breakfast: breakfasts[index] || null,
+        lunch: others[index] || null,
+        dinner: others[index + 7] || null,
+      }))
+    );
+  };
 
   const handleMealClick = async (dayIndex: number, mealType: "breakfast" | "lunch" | "dinner") => {
     const key = `${dayIndex}-${mealType}`;
-    if (loadingMeals[key]) return; // Prevent further clicks if it's loading
+    if (loadingMeals[key]) return;
 
-    // Set loading state
     setLoadingMeals((prevState) => ({ ...prevState, [key]: true }));
 
-    const newMeal = await getRandomMeal(mealType);
+    const newMeal = await getMultipleMeals(mealType, 1);
 
     setWeeklyMealPlan((prevPlan) =>
       prevPlan.map((dayPlan, index) =>
-        index === dayIndex ? { ...dayPlan, [mealType]: newMeal } : dayPlan
+        index === dayIndex ? { ...dayPlan, [mealType]: newMeal[0] || null } : dayPlan
       )
     );
 
-    // Reset loading state after meal is fetched
     setLoadingMeals((prevState) => ({ ...prevState, [key]: false }));
   };
 
-  const handlePrint = (): void => {
-    const printContent = document.querySelector(".print-table") as HTMLElement;
-    const newWindow = window.open('', '_blank');
-    if (printContent && newWindow) {
-      newWindow.document.write('<html><head><title>Print</title><style>body{font-family: Arial, sans-serif;}table{width: 100%; border-collapse: collapse;}td, th{border: 1px solid #ddd; padding: 8px; text-align: left;}</style></head><body>');
-      newWindow.document.write(printContent.innerHTML);
-      newWindow.document.write('</body></html>');
-      newWindow.document.close();
-      newWindow.print();
+  const handleSavePlan = () => {
+    localStorage.setItem("mealPlan", JSON.stringify(weeklyMealPlan));
+    toast("Your meal plan has been successfully saved!", {
+      description: "You can now access it anytime, even after reloading the page.",
+    });
+  };
+
+  const loadSavedPlan = () => {
+    const savedPlan = localStorage.getItem("mealPlan");
+    if (savedPlan) {
+      setWeeklyMealPlan(JSON.parse(savedPlan));
+    } else {
+      fetchMeals();
     }
   };
 
+  useEffect(() => {
+    loadSavedPlan();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <div className="print-table">
+    <div>
       <div className="max-w-[80vw] mx-auto overflow-x-auto">
         <table className="mx-auto my-5 max-w-1">
           <thead>
@@ -102,7 +110,7 @@ const Table = () => {
               {daysOfTheWeek.map((day, index) => (
                 <th
                   key={index}
-                  className="p-4 font-light text-center text-[#273D2C] hover:bg-[#e0f2e0] focus:bg-[#5a855a] hover:cursor-pointer transition-colors"
+                  className="p-4 font-light text-center text-[#273D2C] hover:bg-[#e0f2e0] transition-colors"
                 >
                   {day}
                 </th>
@@ -122,21 +130,20 @@ const Table = () => {
                   return (
                     <td
                       key={colIndex}
-                      className="relative border-b-1 p-2 text-center hover:bg-[#f7f7f7] hover:cursor-pointer transition-colors"
+                      className="relative border-b-1 p-2 text-center hover:bg-[#f7f7f7] cursor-pointer transition-colors"
                       onClick={() => handleMealClick(colIndex, mealType as "breakfast" | "lunch" | "dinner")}
                     >
                       <motion.div
                         className="group"
-                        key={meal?.name || `${mealType}-${colIndex}`}
+                        key={`${mealType}-${colIndex}`}
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.9 }}
                         transition={{ duration: 0.3 }}
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.8 }}
                       >
                         {isLoading ? (
-                          <div className="text-center">Loading...</div> // You can replace this with a spinner
+                          <div className="text-center w-33 h-43 sm:h-33 sm:w-40">Loading...</div>
                         ) : (
                           <Meal meal={meal || { name: "Loading...", type: "veg" }} />
                         )}
@@ -146,16 +153,45 @@ const Table = () => {
                 })}
               </tr>
             ))}
+
+            {/* Total Calories Row */}
+            <tr className="bg-[#dfffdb] font-medium">
+              <td className="p-4 bg-[#F9F8F6]  font-medium">Total Calories</td>
+              {weeklyMealPlan.map((dayPlan, colIndex) => {
+                const totalCalories =
+                  (dayPlan.breakfast?.calories || 0) +
+                  (dayPlan.lunch?.calories || 0) +
+                  (dayPlan.dinner?.calories || 0);
+
+                return (
+                  <td key={colIndex} className="p-4 text-center">
+                    {totalCalories} kcal
+                  </td>
+                );
+              })}
+            </tr>
           </tbody>
         </table>
       </div>
-      <div className="flex justify-center mt-4 gap-4">
-        <button
-          onClick={handlePrint}
-          className="py-2 px-4 rounded-full border-1 border-[#cfcfcf] hover:bg-[#eaeaea] text-[#363636] cursor-pointer transition"
+
+      <div className="flex justify-center mt-5 gap-4">
+        <motion.button
+          onClick={fetchMeals}
+          className="py-2 px-4 rounded-full bg-matcha-200 hover:bg-matcha-300 text-matcha-800 cursor-pointer transition"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
         >
-          Print Plan
-        </button>
+          New Plan
+        </motion.button>
+
+        <motion.button
+          onClick={handleSavePlan}
+          className="py-2 px-4 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-700 cursor-pointer transition"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+        >
+          Save Plan
+        </motion.button>
       </div>
     </div>
   );

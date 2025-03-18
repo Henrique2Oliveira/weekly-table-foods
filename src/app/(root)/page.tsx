@@ -1,6 +1,7 @@
 import Container from "@/components/containerProps/Container";
 import FeedbackForm from "@/components/feedbackForum/FeedbackForum";
 import Hero from "@/components/hero/Hero";
+import HeroSection from "@/components/heroTextChanger/HeroTextChanger";
 import Table from "@/components/table/Table";
 import TableTitleDate from "@/components/tableTitleDate/TableTitleDate";
 
@@ -11,6 +12,7 @@ export default function Home() {
         <Hero />
         <TableTitleDate />
         <Table />
+        <HeroSection />
         <FeedbackForm />
       </Container>
     </div>

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Meal from "@/components/mealTemplate/Meal";
 import { toast } from "sonner";
+import { Checkbox } from "@/components/ui/checkbox"
 
 const daysOfTheWeek: string[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 type FoodType = 'veg' | 'fish' | 'meat' | 'dessert';
@@ -95,6 +96,23 @@ const Table = () => {
     }
   };
 
+  // Criar lista de ingredientes única para evitar duplicação
+  const getGroceryList = (): { [key: string]: number } => {
+    const ingredientCount: { [key: string]: number } = {};
+
+    weeklyMealPlan.forEach((dayPlan) => {
+      ["breakfast", "lunch", "dinner"].forEach((mealType) => {
+        const meal = dayPlan[mealType as keyof typeof dayPlan];
+        meal?.ingredients.forEach((ingredient) => {
+          ingredientCount[ingredient] = (ingredientCount[ingredient] || 0) + 1;
+        });
+      });
+    });
+
+    return ingredientCount;
+  };
+
+
   useEffect(() => {
     loadSavedPlan();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -155,7 +173,7 @@ const Table = () => {
             ))}
 
             {/* Total Calories Row */}
-            <tr className="bg-[#dfffdb] font-medium">
+            <tr className="font-medium">
               <td className="p-4 bg-[#F9F8F6]  font-medium">Total Calories</td>
               {weeklyMealPlan.map((dayPlan, colIndex) => {
                 const totalCalories =
@@ -165,7 +183,7 @@ const Table = () => {
 
                 return (
                   <td key={colIndex} className="p-4 text-center">
-                    {totalCalories} kcal
+                    {totalCalories} - {totalCalories + 300} kcal
                   </td>
                 );
               })}
@@ -193,6 +211,21 @@ const Table = () => {
           Save Plan
         </motion.button>
       </div>
+
+      {/* Grocery List */}
+      <div className="mt-8 m-5">
+        <h2 className="text-lg font-semibold mb-2">🛒 Grocery List:</h2>
+        <ul className="grid gap-1 grid-cols-2 sm:grid-cols-5">
+          {Object.entries(getGroceryList())
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([ingredient, count], index) => (
+              <li key={index} className="text-gray-700">
+                <Checkbox /> {count}x {ingredient}
+              </li>
+            ))}
+        </ul>
+      </div>
+
     </div>
   );
 };

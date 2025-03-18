@@ -35,7 +35,7 @@ const HeroSection = () => {
   }, [index]);
 
   return (
-    <div className="py-10 my-10 justify-items-center text-center">
+    <div className="py-15 mb-15 my-10 h-50 justify-items-center text-center">
       <h3 className="text-5xl text-gray-800">
         <span className='text-7xl'>Made for:</span>{' '}
         <br />

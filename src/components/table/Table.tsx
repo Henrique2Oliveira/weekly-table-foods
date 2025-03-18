@@ -138,7 +138,7 @@ const Table = () => {
           <tbody>
             {["breakfast", "lunch", "dinner"].map((mealType, rowIndex) => (
               <tr key={rowIndex} className="bg-white">
-                <td className="bg-[#F9F8F6] border-b-1 p-4 font-medium">
+                <td className=" sm:bg-[#F9F8F6] bg-[#ffffff] border-b-1 p-[0px] sm:p-4 font-medium text-center sm:whitespace-nowrap sm:rotate-0 -rotate-90">
                   {mealType.charAt(0).toUpperCase() + mealType.slice(1)}
                 </td>
                 {weeklyMealPlan.map((dayPlan, colIndex) => {
@@ -161,7 +161,7 @@ const Table = () => {
                         whileTap={{ scale: 0.8 }}
                       >
                         {isLoading ? (
-                          <div className="text-center w-33 h-43 sm:h-33 sm:w-40">Loading...</div>
+                          <div className="text-center">Loading...</div>
                         ) : (
                           <Meal meal={meal || { name: "Loading...", type: "veg" }} />
                         )}
@@ -174,7 +174,7 @@ const Table = () => {
 
             {/* Total Calories Row */}
             <tr className="font-medium">
-              <td className="p-4 bg-[#F9F8F6]  font-medium">Total Calories</td>
+              <td className="sm:bg-[#F9F8F6] bg-[#ffffff]  p-0 sm:p-4 font-medium text-center sm:whitespace-nowrap sm:rotate-0 -rotate-90">Total Calories</td>
               {weeklyMealPlan.map((dayPlan, colIndex) => {
                 const totalCalories =
                   (dayPlan.breakfast?.calories || 0) +

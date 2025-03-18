@@ -4,8 +4,6 @@ import Navbar from "@/components/navbar/Navbar";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner"
 import Footer from "@/components/footer/Footer";
-import HeroTextChanger from "@/components/heroTextChanger/HeroTextChanger";
-
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",

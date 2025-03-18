@@ -9,10 +9,8 @@ const Footer = () => {
         {/* Left Section - Navigation */}
         <nav className="flex flex-col md:flex-row items-center gap-4 text-sm">
           <Link href="/" className="hover:text-sakura-600 transition">Home</Link>
-          <Link href="/about" className="hover:text-sakura-600 transition">About</Link>
-          <Link href="/menu" className="hover:text-sakura-600 transition">Menu</Link>
-          <Link href="/contact" className="hover:text-sakura-600 transition">Contact</Link>
-          <Link href="/faq" className="hover:text-sakura-600 transition">FAQ</Link>
+          <Link href="/privacy-policy" className="hover:text-sakura-600 transition">Privacy Policy</Link>
+          <Link href="/terms-of-service" className="hover:text-sakura-600 transition">Terms of Service</Link>
         </nav>
 
         {/* Middle Section - Social Media */}

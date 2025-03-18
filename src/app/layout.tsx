@@ -48,7 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${jua.className} antialiased`}>
+      <body className={`${jua.className} antialiased max-w-8xl`}>
         <Navbar />
 
         {children}

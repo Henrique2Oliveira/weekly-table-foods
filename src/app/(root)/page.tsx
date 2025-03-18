@@ -12,8 +12,8 @@ export default function Home() {
         <Hero />
         <TableTitleDate />
         <Table />
-        <HeroSection />
         <FeedbackForm />
+        <HeroSection />
       </Container>
     </div>
   );

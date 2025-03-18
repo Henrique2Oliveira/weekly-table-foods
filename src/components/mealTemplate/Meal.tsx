@@ -1,9 +1,8 @@
 import React from "react";
 import { Carrot, Cherry, Fish, Utensils } from 'lucide-react';
-import Link from "next/link";
 
 type FoodType = 'veg' | 'fish' | 'meat' | 'dessert';
-type CuisineOrigin = 'korean' | 'japanese' | 'indian' | 'italian' | 'mexican' | 'chinese' | 'thai' | 'mediterranean' | 'american' | 'other';
+type CuisineOrigin = 'korean' | 'japanese' | 'indian' | 'italian' | 'mexican' | 'chinese' | 'thai' | 'mediterranean' | 'american' | 'spanish' | 'greek' | 'portuguese' | 'other';
 
 interface FoodCardProps {
   name: string;
@@ -65,6 +64,9 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
       thai: 'bg-pink-50 text-pink-500',
       mediterranean: 'bg-teal-50 text-teal-500',
       american: 'bg-slate-50 text-slate-500',
+      spanish: 'bg-yellow-100 text-yellow-700', // New color for Spanish
+      greek: 'bg-blue-100 text-blue-700', // New color for Greek
+      portuguese: 'bg-red-100 text-red-700', // New color for Portuguese
       other: '',
     };
 
@@ -78,6 +80,9 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
       thai: 'TH',
       mediterranean: 'MED',
       american: 'US',
+      spanish: 'ES', // New label for Spanish
+      greek: 'GR', // New label for Greek
+      portuguese: 'PT', // New label for Portuguese
       other: '',
     };
 
@@ -90,15 +95,10 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
 
   return (
     <div
-      className="relative w-33 h-43 sm:h-33 sm:w-40 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
+      className="relative w-33 h-39 sm:h-31 sm:w-40 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
         hover:shadow-2xs
         duration-200  text-left"
     >
-      <div className="absolute bottom-0 right-2 z-5 text-[0.8rem] sm:text-[0.7rem] p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
-        <Link className="text-gray-500 hover:text-black" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}>
-          How to?
-        </Link>
-      </div>
       <div className="inline-flex gap-1 items-center">
         <div className={`rounded-full p-1 px-2 text-[0.8rem] inline-flex gap-0.5 ${getTypeColor(meal.type)}`}>
           {getIcon(meal.type)}

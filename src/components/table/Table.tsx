@@ -35,8 +35,10 @@ const Table = () => {
   );
 
   const [loadingMeals, setLoadingMeals] = useState<{ [key: string]: boolean }>({});
+  const [isFetching, setIsFetching] = useState(false);
 
   const fetchMeals = async () => {
+    setIsFetching(true);
     const [breakfasts, others] = await Promise.all([
       getMultipleMeals("breakfast", 7),
       getMultipleMeals("lunch", 14),
@@ -49,6 +51,7 @@ const Table = () => {
         dinner: others[index + 7] || null,
       }))
     );
+    setIsFetching(false);
   };
 
   const handleMealClick = async (dayIndex: number, mealType: "breakfast" | "lunch" | "dinner") => {
@@ -155,12 +158,13 @@ const Table = () => {
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.8 }}
                       >
-                        {isLoading ? (
-                          <div className="text-center">Loading...</div>
+                        {isLoading || isFetching ? (
+                          <div className="
+                          flex text-center justify-center items-center font-normal text-[1.1rem] w-33 h-39 sm:h-31 sm:w-40 bg-white hover:shadow-2xs duration-400 ">Loading...</div>
                         ) : (
                           <div onClick={() => handleMealClick(colIndex, mealType as "breakfast" | "lunch" | "dinner")}>
                             <Meal meal={meal as FoodCardProps || { name: "Loading your meal...", type: "veg", description: "Fresh ingredients are being prepared..." }
-} />
+                            } />
                           </div>
                         )}
                         <div className="absolute bottom-2 right-4 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
@@ -177,7 +181,7 @@ const Table = () => {
             ))}
 
             {/* Total Calories Row */}
-            {/* <tr className="font-medium">
+            <tr className="font-medium">
               <td className="sm:bg-[#F9F8F6] bg-[#ffffff]  p-0 sm:p-4 text-left sm:whitespace-nowrap sm:rotate-0 ">Total Calories</td>
               {weeklyMealPlan.map((dayPlan, colIndex) => {
                 const totalCalories =
@@ -191,7 +195,7 @@ const Table = () => {
                   </td>
                 );
               })}
-            </tr> */}
+            </tr>
           </tbody>
         </table>
       </div>
@@ -199,11 +203,12 @@ const Table = () => {
       <div className="flex justify-center mt-5 gap-4">
         <motion.button
           onClick={fetchMeals}
-          className="py-2 px-4 rounded-full bg-matcha-200 hover:bg-matcha-300 text-matcha-800 cursor-pointer transition"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
+          disabled={isFetching}
+          className={`py-2 px-4 rounded-full text-matcha-800 cursor-pointer transition ${isFetching ? "bg-gray-300 cursor-not-allowed" : "bg-matcha-200 hover:bg-matcha-300"
+            }`}
+          whileTap={{ scale: isFetching ? 1 : 0.9 }}
         >
-          New Plan
+          {isFetching ? "Loading..." : "New Plan"}
         </motion.button>
 
         <motion.button

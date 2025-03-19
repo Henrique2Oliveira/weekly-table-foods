@@ -71,6 +71,51 @@ const Table = () => {
     setLoadingMeals((prevState) => ({ ...prevState, [key]: false }));
   };
 
+  /** ✅ Handle changing all meals in a row */
+  const handleRowUpdate = async (mealType: "breakfast" | "lunch" | "dinner") => {
+
+    setWeeklyMealPlan((prevPlan) =>
+      prevPlan.map((dayPlan) => ({
+        ...dayPlan,
+        [mealType]: null,
+      }))
+    );
+
+    // Fetch 1 unique random meal for the entire row
+    const [newMeal] = await getMultipleMeals(mealType, 1);
+
+    setWeeklyMealPlan((prevPlan) =>
+      prevPlan.map((dayPlan) => ({
+        ...dayPlan,
+        [mealType]: newMeal || null,
+      }))
+    );
+
+  };
+
+  const handleColumnUpdate = async (dayIndex: number) => {
+    setWeeklyMealPlan((prevPlan) =>
+      prevPlan.map((dayPlan, index) =>
+        index === dayIndex
+          ? { breakfast: null, lunch: null, dinner: null }
+          : dayPlan
+      )
+    );
+
+    const [newBreakfast] = await getMultipleMeals("breakfast", 1);
+    const [newLunch] = await getMultipleMeals("lunch", 1);
+    const [newDinner] = await getMultipleMeals("dinner", 1);
+
+    setWeeklyMealPlan((prevPlan) =>
+      prevPlan.map((dayPlan, index) =>
+        index === dayIndex
+          ? { breakfast: newBreakfast || null, lunch: newLunch || null, dinner: newDinner || null }
+          : dayPlan
+      )
+    );
+
+  };
+
   const handleSavePlan = () => {
     localStorage.setItem("mealPlan", JSON.stringify(weeklyMealPlan));
     toast("Your meal plan has been successfully saved!", {
@@ -119,15 +164,16 @@ const Table = () => {
 
   return (
     <div>
-      <div className="max-w-[80vw] mx-auto overflow-x-auto">
-        <table className="mx-auto my-5 max-w-1">
+      <div className="max-w-[100vw] sm:max-w-[80vw] mx-auto overflow-x-auto">
+        <table className="mx-auto my-5 max-w-1 ">
           <thead>
             <tr className="bg-[#F3F8F3]">
               <th className="text-left rounded-tl-2xl"> </th>
               {daysOfTheWeek.map((day, index) => (
                 <th
                   key={index}
-                  className="p-4 font-light text-center text-[#273D2C] hover:bg-[#e0f2e0] transition-colors"
+                  className="p-4 font-light text-center text-[#273D2C] hover:bg-[#e0f2e0] transition-colors cursor-pointer "
+                  onClick={() => handleColumnUpdate(index)}
                 >
                   {day}
                 </th>
@@ -137,8 +183,11 @@ const Table = () => {
           <tbody>
             {["breakfast", "lunch", "dinner"].map((mealType, rowIndex) => (
               <tr key={rowIndex} className="bg-white ">
-                <td className=" sm:bg-[#F9F8F6] bg-[#ffffff] border-b-1 p-[0px] sm:p-4 font-medium text-center sm:whitespace-nowrap sm:rotate-0 -rotate-90">
+                <td className="sm:bg-[#F9F8F6] bg-[#ffffff] border-b-1 p-0 sm:p-4 font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] sm:whitespace-nowrap sm:rotate-0 -rotate-90"
+                  onClick={() => handleRowUpdate(mealType as "breakfast" | "lunch" | "dinner")}>
+
                   {mealType.charAt(0).toUpperCase() + mealType.slice(1)}
+
                 </td>
                 {weeklyMealPlan.map((dayPlan, colIndex) => {
                   const meal = dayPlan[mealType as keyof typeof dayPlan];
@@ -147,7 +196,7 @@ const Table = () => {
                   return (
                     <td
                       key={colIndex}
-                      className="relative border-b-1 p-2 text-center hover:bg-[#f7f7f7] cursor-pointer transition-colors"
+                      className="relative border-b-1 p-1 sm:p-1.5 text-center bg-[#FEFDFC] hover:bg-[#f6f5f4] cursor-pointer transition-colors"
                     >
                       <motion.div
                         className="group"
@@ -155,20 +204,22 @@ const Table = () => {
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.3 }}
-                        whileHover={{ scale: 1.1 }}
+                        whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.8 }}
                       >
                         {isLoading || isFetching ? (
                           <div className="
-                          flex text-center justify-center items-center font-normal text-[1.1rem] w-33 h-39 sm:h-31 sm:w-40 bg-white hover:shadow-2xs duration-400 ">Loading...</div>
+                            flex text-center justify-center items-center font-normal text-[1.1rem] w-33 h-39 sm:h-31 sm:w-40 duration-400 ">
+                            Loading...
+                          </div>
                         ) : (
                           <div onClick={() => handleMealClick(colIndex, mealType as "breakfast" | "lunch" | "dinner")}>
-                            <Meal meal={meal as FoodCardProps || { name: "Loading your meal...", type: "veg", description: "Fresh ingredients are being prepared..." }
+                            <Meal meal={meal as FoodCardProps || { name: "Loading...", type: "veg", description: "Fresh ingredients are being prepared..." }
                             } />
                           </div>
                         )}
-                        <div className="absolute bottom-2 right-4 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
-                          {(meal?.name && !isLoading) &&
+                        <div className="absolute bottom-2 right-4 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] sm:p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
+                          {(meal?.name && !isLoading && !isFetching) &&
                             <Link className="text-gray-500 " target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}>
                               How to?
                             </Link>}
@@ -182,7 +233,7 @@ const Table = () => {
 
             {/* Total Calories Row */}
             <tr className="font-medium">
-              <td className="sm:bg-[#F9F8F6] bg-[#ffffff]  p-0 sm:p-4 text-left sm:whitespace-nowrap sm:rotate-0 ">Total Calories</td>
+              <td className="sm:bg-[#F9F8F6] bg-[#ffffff] p-0 sm:p-4 text-center">Total Calories</td>
               {weeklyMealPlan.map((dayPlan, colIndex) => {
                 const totalCalories =
                   (dayPlan.breakfast?.calories || 0) +
@@ -190,8 +241,8 @@ const Table = () => {
                   (dayPlan.dinner?.calories || 0);
 
                 return (
-                  <td key={colIndex} className="p-4 text-center text-[#8a8a8a]">
-                    {totalCalories} - {totalCalories + 300} kcal
+                  <td key={colIndex} className="p-4 text-center text-[#8a8a8a] bg-[#FEFDFC]">
+                    {!isFetching && totalCalories > 0 ? `${totalCalories} / ${totalCalories + 250} kcal` : "Loading..."}
                   </td>
                 );
               })}

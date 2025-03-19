@@ -132,29 +132,29 @@ const Table = () => {
     }
   };
 
-  // Criar lista de ingredientes única para evitar duplicação
-  // const getGroceryList = (): { [key: string]: number } => {
-  //   const ingredientCount: { [key: string]: number } = {};
+  //Criar lista de ingredientes única para evitar duplicação
+  const getGroceryList = (): { [key: string]: number } => {
+    const ingredientCount: { [key: string]: number } = {};
 
-  //   weeklyMealPlan.forEach((dayPlan) => {
-  //     ["breakfast", "lunch", "dinner"].forEach((mealType) => {
-  //       const meal = dayPlan[mealType as keyof typeof dayPlan];
-  //       meal?.ingredients.forEach((ingredient) => {
-  //         ingredientCount[ingredient] = (ingredientCount[ingredient] || 0) + 1;
-  //       });
-  //     });
-  //   });
+    weeklyMealPlan.forEach((dayPlan) => {
+      ["breakfast", "lunch", "dinner"].forEach((mealType) => {
+        const meal = dayPlan[mealType as keyof typeof dayPlan];
+        meal?.ingredients?.forEach((ingredient) => {
+          ingredientCount[ingredient] = (ingredientCount[ingredient] || 0) + 1;
+        });
+      });
+    });
 
-  //   return ingredientCount;
-  // };
+    return ingredientCount;
+  };
 
-  // Calculate the total budget (sum of all meal prices)
-  // const totalBudget = weeklyMealPlan.reduce((total, dayPlan) => {
-  //   const breakfastPrice = dayPlan.breakfast?.price || 0;
-  //   const lunchPrice = dayPlan.lunch?.price || 0;
-  //   const dinnerPrice = dayPlan.dinner?.price || 0;
-  //   return total + breakfastPrice + lunchPrice + dinnerPrice;
-  // }, 0);
+ // Calculate the total budget (sum of all meal prices)
+  const totalBudget = weeklyMealPlan.reduce((total, dayPlan) => {
+    const breakfastPrice = dayPlan.breakfast?.price || 0;
+    const lunchPrice = dayPlan.lunch?.price || 0;
+    const dinnerPrice = dayPlan.dinner?.price || 0;
+    return total + breakfastPrice + lunchPrice + dinnerPrice;
+  }, 0);
 
 
   useEffect(() => {
@@ -275,14 +275,14 @@ const Table = () => {
       </div>
 
       {/* Budget Display */}
-      {/* <div className="flex justify-center mt-5">
+      <div className="flex justify-center mt-5">
         <div className="text-lg ">
           <p>Total Budget: ${totalBudget.toFixed(2)}</p>
         </div>
       </div>
-       */}
+       
       {/* Grocery List */}
-      {/* <div className="mt-8 m-5">
+      <div className="mt-8 m-5">
         <h2 className="text-lg font-semibold mb-2">🛒 Grocery List:</h2>
         <ul className="grid gap-1 grid-cols-2 sm:grid-cols-5">
           {Object.entries(getGroceryList())
@@ -293,7 +293,7 @@ const Table = () => {
               </li>
             ))}
         </ul>
-      </div> */}
+      </div>
 
     </div>
   );

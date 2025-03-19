@@ -11,6 +11,7 @@ import ConsentScripts from "@/components/consentScripts/ConsentScripts";
 const jua = Jua({
   variable: "--font-jua",
   weight: '400',
+  subsets: ['latin']
 });
 
 export const metadata: Metadata = {

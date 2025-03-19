@@ -183,7 +183,7 @@ const Table = () => {
           <tbody>
             {["breakfast", "lunch", "dinner"].map((mealType, rowIndex) => (
               <tr key={rowIndex} className="bg-white ">
-                <td className="sm:bg-[#F9F8F6] bg-[#ffffff] border-b-1 p-0 sm:p-4 font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] sm:whitespace-nowrap sm:rotate-0 -rotate-90"
+                <td className="sm:bg-[#F9F8F6] bg-[#ffffff] border-b-1 p-0 sm:p-4 border-[#F5EFE9] font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] sm:whitespace-nowrap sm:rotate-0 -rotate-90"
                   onClick={() => handleRowUpdate(mealType as "breakfast" | "lunch" | "dinner")}>
 
                   {mealType.charAt(0).toUpperCase() + mealType.slice(1)}
@@ -196,7 +196,7 @@ const Table = () => {
                   return (
                     <td
                       key={colIndex}
-                      className="relative border-b-1 p-1 sm:p-1.5 text-center bg-[#FEFDFC] hover:bg-[#f6f5f4] cursor-pointer transition-colors"
+                      className="relative border-b-1 p-1 sm:p-1.5 text-center border-[#F5EFE9] bg-[#FEFDFC] hover:bg-[#f6f5f4] cursor-pointer transition-colors"
                     >
                       <motion.div
                         className="group"
@@ -216,8 +216,10 @@ const Table = () => {
                           <div onClick={() => handleMealClick(colIndex, mealType as "breakfast" | "lunch" | "dinner")}>
                             <Meal meal={meal as FoodCardProps || { name: "Loading...", type: "veg", description: "Fresh ingredients are being prepared..." }
                             } />
+                            
                           </div>
                         )}
+
                         <div className="absolute bottom-2 right-4 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] sm:p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
                           {(meal?.name && !isLoading && !isFetching) &&
                             <Link className="text-gray-500 " target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}>

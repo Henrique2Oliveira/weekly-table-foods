@@ -1,24 +1,26 @@
-"use client"; 
+"use client";
 import CookieConsent from "react-cookie-consent";
 
 export default function CookieBanner() {
   return (
     <CookieConsent
       location="bottom"
-      buttonText="Accept"
-      declineButtonText="Decline"
-      enableDeclineButton
+      buttonText="I understand"
+      declineButtonText="No Thanks"
+      // enableDeclineButton
       cookieName="userConsent"
       style={{ background: "#2B373B", color: "#fff" }}
       buttonStyle={{
         background: "#4CAF50",
         color: "#fff",
         fontSize: "14px",
+        borderRadius: "10px",
       }}
       declineButtonStyle={{
         background: "#d9534f",
         color: "#fff",
         fontSize: "14px",
+        borderRadius: "10px",
       }}
       expires={365}
     >

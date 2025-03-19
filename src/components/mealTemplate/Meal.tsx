@@ -81,8 +81,8 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
 
   return (
     <div
-      className="relative w-33 h-39 sm:h-31 sm:w-40 rounded-3xl border-2 border-[#ebebeb] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
-        hover:shadow-2xs
+      className="relative w-33 h-39 sm:h-31 sm:w-40 rounded-3xl border-1 border-[#F5EFE9] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
+        hover:drop-shadow-xl shadow-2xs
         duration-200  text-left"
     >
       <div className="inline-flex gap-1 items-center">
@@ -96,6 +96,7 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
       <p className="text-[#696969] max-w-fit overflow-hidden text-ellipsis text-[0.7rem]">
         {truncateText(meal.description || "", 45)}
       </p>
+
     </div>
   );
 };

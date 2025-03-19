@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Meal from "@/components/mealTemplate/Meal";
 import { toast } from "sonner";
 import Link from "next/link";
-// import { Checkbox } from "@/components/ui/checkbox"
+import { Checkbox } from "@/components/ui/checkbox"
 import { FoodCardProps } from '@/utils/types';
 
 const daysOfTheWeek: string[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];

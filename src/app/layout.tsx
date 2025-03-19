@@ -5,6 +5,9 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner"
 import Footer from "@/components/footer/Footer";
 
+import CookieBanner from "@/components/cookieBanner/CookieBanner";
+import ConsentScripts from "@/components/consentScripts/ConsentScripts";
+
 const jua = Jua({
   variable: "--font-jua",
   weight: '400',
@@ -43,16 +46,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode; }>) {
+
   return (
     <html lang="en">
       <body className={`${jua.className} antialiased max-w-8xl`}>
         <Navbar />
-
         {children}
         <Toaster />
+        <CookieBanner />
+
+        <ConsentScripts /> {/* ✅ Agora os scripts só rodam no cliente */}
+
         <Footer />
       </body>
     </html>

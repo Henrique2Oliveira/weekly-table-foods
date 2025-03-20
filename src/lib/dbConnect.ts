@@ -8,7 +8,7 @@ if (!MONGO_URI) {
 
 const connectDB = async (): Promise<void> => {
   try {
-    await mongoose.connect(process.env.DATABASE_URL as string);
+    await mongoose.connect(process.env.MONGODB_URI as string);
   } catch (error) {
     console.error("MongoDB Connection Error:", error);
     process.exit(1);

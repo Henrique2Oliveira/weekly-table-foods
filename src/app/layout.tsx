@@ -47,7 +47,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode; }>) {
 
   return (
-    <html lang="en">
+    <html lang="en" className="notranslate" translate="no">
       <body className={`${jua.className} antialiased max-w-8xl`}>
         <Navbar />
         {children}

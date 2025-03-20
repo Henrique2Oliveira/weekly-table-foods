@@ -4,6 +4,7 @@ import Navbar from "@/components/navbar/Navbar";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner"
 import Footer from "@/components/footer/Footer";
+import { Analytics } from "@vercel/analytics/react"
 
 import CookieBanner from "@/components/cookieBanner/CookieBanner";
 import ConsentScripts from "@/components/consentScripts/ConsentScripts";
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Weekly Meal Planner - Plan Your Meals with Ease",
     description: "Organize your weekly meals with our intuitive meal planner. Plan nutritious meals for the entire week effortlessly.",
-    url: "https://yourwebsite.com/weekly-meal-planner",
+    url: "https://weeklytablefoods.com/",
     siteName: "Weekly Table Foods",
     images: [
       {
-        url: "https://yourwebsite.com/images/meal-planner-preview.jpg",
+        url: "https://weeklytablefoods.com/images/foto-thumb-small.jpg",
         width: 1200,
-        height: 960,
+        height: 800,
         alt: "Weekly Meal Planner Preview",
       },
     ],
@@ -37,10 +38,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Weekly Meal Planner - Plan Your Meals with Ease",
     description: "Simplify your weekly meal planning with a structured meal planner for breakfast, lunch, and dinner.",
-    images: ["https://yourwebsite.com/images/meal-planner-preview.jpg"],
+    images: ["https://weeklytablefoods.com/images/foto-thumb-small.jpg"],
   },
   alternates: {
-    canonical: "https://yourwebsite.com/weekly-meal-planner",
+    canonical: "https://weeklytablefoods.com/",
   },
 };
 
@@ -58,7 +59,7 @@ export default function RootLayout({
         <CookieBanner />
 
         <ConsentScripts /> {/* ✅ Agora os scripts só rodam no cliente */}
-
+        <Analytics />
         <Footer />
       </body>
     </html>

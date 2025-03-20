@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Jua } from "next/font/google";
+import { Raleway } from "next/font/google";
 import Navbar from "@/components/navbar/Navbar";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner"
@@ -9,11 +9,24 @@ import { Analytics } from "@vercel/analytics/react"
 import CookieBanner from "@/components/cookieBanner/CookieBanner";
 import ConsentScripts from "@/components/consentScripts/ConsentScripts";
 
-const jua = Jua({
+// const playpen_Sans = Playpen_Sans({
+//   variable: "--font-playpen",
+//   weight: '400',
+//   subsets: ["latin"],
+// });
+
+const jua = Raleway({
   variable: "--font-jua",
   weight: '400',
-  subsets: ['latin']
+  subsets: ["latin"],
 });
+
+
+// const inter = Inter({
+//   variable: "--font-inter", // Define a variável CSS
+//   subsets: ["latin", "latin-ext"], // Suporte a caracteres especiais (acentos)
+//   display: "swap", // Evita que a fonte padrão do sistema apareça antes do carregamento
+// });
 
 export const metadata: Metadata = {
   title: "Weekly Meal Planner - Plan Your Meals with Ease",

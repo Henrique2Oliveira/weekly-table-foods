@@ -2,7 +2,7 @@ import Container from "@/components/containerProps/Container";
 
 export default function PrivacyPolicy() {
   return (
-    <div className="flex justify-center flex-col min-h-screen py-12">
+    <div className="flex justify-center flex-col min-h-screen py-12" translate='yes'>
       <Container>
         <div className="max-w-3xl mx-auto text-gray-800 dark:text-gray-300">
           <h1 className="text-4xl font-bold text-center text-sakura-600 mb-6">Privacy Policy</h1>

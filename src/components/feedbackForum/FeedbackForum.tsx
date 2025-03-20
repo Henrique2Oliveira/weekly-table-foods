@@ -47,7 +47,7 @@ const FeedbackForm: React.FC = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 py-12 animate-fade-up" style={{ animationDelay: '500ms' }}>
+    <div className="container mx-auto px-4 py-12 animate-fade-up delay-500" translate='yes'>
       <div className="japanese-card max-w-2xl mx-auto p-6">
         <div className="flex items-center gap-2 mb-4">
           <MessageCircle className="h-5 w-5 text-sakura-500" />

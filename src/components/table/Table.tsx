@@ -148,7 +148,7 @@ const Table = () => {
   //   return ingredientCount;
   // };
 
- // Calculate the total budget (sum of all meal prices)
+  // Calculate the total budget (sum of all meal prices)
   // const totalBudget = weeklyMealPlan.reduce((total, dayPlan) => {
   //   const breakfastPrice = dayPlan.breakfast?.price || 0;
   //   const lunchPrice = dayPlan.lunch?.price || 0;
@@ -204,6 +204,7 @@ const Table = () => {
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.3 }}
+                        // transition={{ duration: 0.3, delay: colIndex * 0.15 }} // ← Stagger Effect
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.8 }}
                       >
@@ -216,7 +217,7 @@ const Table = () => {
                           <div onClick={() => handleMealClick(colIndex, mealType as "breakfast" | "lunch" | "dinner")}>
                             <Meal meal={meal as FoodCardProps || { name: "Loading...", type: "veg", description: "Fresh ingredients are being prepared..." }
                             } />
-                            
+
                           </div>
                         )}
 
@@ -244,7 +245,7 @@ const Table = () => {
 
                 return (
                   <td key={colIndex} className="p-4 text-center text-[#8a8a8a] bg-[#FEFDFC]">
-                    {!isFetching && totalCalories > 0 ? `${totalCalories} / ${totalCalories + 250} kcal` : "Loading..."}
+                    {!isFetching && totalCalories > 0 ? `${totalCalories} / ${totalCalories + 120} kcal` : "Loading..."}
                   </td>
                 );
               })}
@@ -296,7 +297,7 @@ const Table = () => {
         </ul>
       </div> */}
 
-    </div>
+    </div >
   );
 };
 

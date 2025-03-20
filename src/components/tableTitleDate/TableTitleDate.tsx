@@ -23,7 +23,7 @@ const TableTitleDate = () => {
 
 
   return (
-    <div className="flex flex-row justify-between mx-5 ">
+    <div className="flex flex-row justify-between mx-5" translate='yes'>
       <p className=" text-1xl sm:text-2xl">My Meal Plan</p>
       <data className="text-[12px] sm:text-[1rem] rounded-4xl bg-[#F5EFE9] text-[#6b562b] py-2 px-4">{dataOfThePlanner[0]} - {dataOfThePlanner[6]}</data>
     </div>

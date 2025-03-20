@@ -245,7 +245,7 @@ const Table = () => {
 
                 return (
                   <td key={colIndex} className="p-4 text-center text-[#8a8a8a] bg-[#FEFDFC]">
-                    {!isFetching && totalCalories > 0 ? `${totalCalories} / ${totalCalories + 120} kcal` : "Loading..."}
+                    {!isFetching && totalCalories > 0 ? `${totalCalories} / ${totalCalories + 110} kcal` : "Loading..."}
                   </td>
                 );
               })}
@@ -258,7 +258,7 @@ const Table = () => {
         <motion.button
           onClick={fetchMeals}
           disabled={isFetching}
-          className={`py-2 px-4 rounded-full text-matcha-800 cursor-pointer transition ${isFetching ? "bg-gray-300 cursor-not-allowed" : "bg-matcha-200 hover:bg-matcha-300"
+          className={`py-2 px-4 rounded-full text-matcha-700 cursor-pointer transition ${isFetching ? "bg-gray-300 cursor-not-allowed" : "bg-matcha-200 hover:bg-matcha-300"
             }`}
           whileTap={{ scale: isFetching ? 1 : 0.9 }}
         >

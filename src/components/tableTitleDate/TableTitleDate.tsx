@@ -12,7 +12,7 @@ const TableTitleDate = () => {
     const today = new Date();
     for (let i = 0; i < 7; i++) {
       const day = new Date(today);
-      day.setDate(today.getDate() + i);
+      day.setDate(today.getDate() + i + 1);
       days.push(formatDate(day));
     }
     return days;

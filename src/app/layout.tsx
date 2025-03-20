@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Raleway } from "next/font/google";
+import { Jua } from "next/font/google";
 import Navbar from "@/components/navbar/Navbar";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner"
@@ -15,11 +15,18 @@ import ConsentScripts from "@/components/consentScripts/ConsentScripts";
 //   subsets: ["latin"],
 // });
 
-const jua = Raleway({
+// const jua = Raleway({
+//   variable: "--font-jua",
+//   weight: '400',
+//   subsets: ["latin"],
+// });
+
+const jua = Jua({
   variable: "--font-jua",
   weight: '400',
   subsets: ["latin"],
 });
+
 
 
 // const inter = Inter({

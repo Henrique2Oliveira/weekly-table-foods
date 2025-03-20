@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 
-
-const MONGO_URI = process.env.DATABASE_URL as string;
+const MONGO_URI = process.env.MONGODB_URI as string;
 
 if (!MONGO_URI) {
   throw new Error("MONGO_URI is not defined in environment variables");

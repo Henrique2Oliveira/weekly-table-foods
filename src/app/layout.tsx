@@ -16,32 +16,28 @@ const jua = Jua({
 });
 
 export const metadata: Metadata = {
-  title: "Weekly Meal Planner - Simple & Healthy Meal Planning",
-  description: "Plan your meals effortlessly with our Weekly Table Foods. Create a simple, nutritious meal plan for breakfast, lunch, and dinner.",
-  keywords: "meal planning, weekly meal prep, healthy meals, easy meal planner, diet planning",
+  title: "Weekly Meal Planner - Plan Your Meals with Ease",
+  description: "Organize your weekly meals with our intuitive meal planner. Plan nutritious meals for the entire week effortlessly.",
   openGraph: {
+    type: "website",
+    url: "https://weekly-table-foods.vercel.app/",
     title: "Weekly Meal Planner - Plan Your Meals with Ease",
     description: "Organize your weekly meals with our intuitive meal planner. Plan nutritious meals for the entire week effortlessly.",
-    url: "https://weeklytablefoods.com/",
-    siteName: "Weekly Table Foods",
     images: [
       {
-        url: "https://weeklytablefoods.com/images/foto-thumb-small.jpg",
+        url: "https://opengraph.b-cdn.net/production/images/66076d7b-8a56-4089-bb35-40efb142f143.jpg?token=q-BbG3TSVFsZlwfzj0C_3Jkwdp4mef9VzNkMuwdOV7A&height=800&width=1200&expires=33278483756",
         width: 1200,
         height: 800,
-        alt: "Weekly Meal Planner Preview",
       },
     ],
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Weekly Meal Planner - Plan Your Meals with Ease",
-    description: "Simplify your weekly meal planning with a structured meal planner for breakfast, lunch, and dinner.",
-    images: ["https://weeklytablefoods.com/images/foto-thumb-small.jpg"],
-  },
-  alternates: {
-    canonical: "https://weeklytablefoods.com/",
+    description: "Organize your weekly meals with our intuitive meal planner. Plan nutritious meals for the entire week effortlessly.",
+    images: [
+      "https://opengraph.b-cdn.net/production/images/66076d7b-8a56-4089-bb35-40efb142f143.jpg?token=q-BbG3TSVFsZlwfzj0C_3Jkwdp4mef9VzNkMuwdOV7A&height=800&width=1200&expires=33278483756",
+    ],
   },
 };
 

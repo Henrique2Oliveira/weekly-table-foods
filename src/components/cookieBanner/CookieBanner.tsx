@@ -25,9 +25,9 @@ export default function CookieBanner() {
       expires={365}
     >
       This website uses cookies to enhance your experience.{" "}
-      <a href="/privacy-policy" style={{ color: "#FFD700" }}>
+      {/* <a href="/privacy-policy" style={{ color: "#FFD700" }}>
         Learn more
-      </a>.
+      </a>. */}
     </CookieConsent>
   );
 }

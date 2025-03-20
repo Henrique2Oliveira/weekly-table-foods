@@ -223,7 +223,7 @@ const Table = () => {
                         <div className="absolute bottom-2 right-4 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] sm:p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
                           {(meal?.name && !isLoading && !isFetching) &&
                             <Link className="text-gray-500 " target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}>
-                              How to?
+                              How to make?
                             </Link>}
                         </div>
                       </motion.div>

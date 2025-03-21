@@ -6,14 +6,16 @@ import { motion } from 'framer-motion';
 const HeroSection = () => {
   const phrases = [
     "busy parents",
+    "meal preppers",
     "fitness enthusiasts",
     "working professionals",
     "health-conscious people",
-    "meal preppers",
     "weight loss journeys",
-    "muscle gainers",
     "ADHD warriors",
-    "busy students"
+    "muscle gainers",
+    "busy students",
+    "night shift workers",
+    "protein lovers",
   ];
 
 
@@ -35,9 +37,9 @@ const HeroSection = () => {
   }, [index]);
 
   return (
-    <div className="py-10 my-20 justify-items-center text-center" translate='yes'>
-      <h3 className="text-5xl text-gray-800 line">
-        <span className='text-7xl'>Made for:</span>{' '}
+    <div className="py-10 my-20 mx-5 sm:mx-0 justify-items-center text-center" translate='yes'>
+      <h3 className="sm:text-6xl text-4xl text-gray-800 line ">
+        <span className='sm:text-7xl text-5xl'>Made for:</span>{' '}
         <br />
         <motion.div
           key={currentPhrase} // To trigger animation on every phrase change

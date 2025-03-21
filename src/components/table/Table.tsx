@@ -40,6 +40,7 @@ const Table = () => {
 
   const fetchMeals = async () => {
     setIsFetching(true);
+    track('Click on new plan fetchMeals Button');
     const [breakfasts, others] = await Promise.all([
       getMultipleMeals("breakfast", 7),
       getMultipleMeals("lunch", 14),
@@ -168,7 +169,7 @@ const Table = () => {
 
   return (
     <div>
-      <div className="max-w-[100vw] sm:max-w-[80vw] mx-auto overflow-x-auto">
+      <div className="max-w-[100vw] lg:max-w-[80vw] mx-auto overflow-x-auto">
         <table className="mx-auto my-5 max-w-1 p-145">
           <thead>
             <tr className="bg-[#F3F8F3]">
@@ -227,7 +228,8 @@ const Table = () => {
 
                         <div className="absolute bottom-1.5 right-4 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] sm:p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
                           {(meal?.name && !isLoading && !isFetching) &&
-                            <Link className="text-gray-500 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}>
+                            <Link className="text-gray-500 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}
+                              onClick={() => track("Click on How to Make Button")}>
                               How to make?
                             </Link>}
                         </div>

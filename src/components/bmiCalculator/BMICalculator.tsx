@@ -21,7 +21,7 @@ const BMICalculator: React.FC = () => {
       const heightInMeters = height / 100;
       const bmiValue = weight / (heightInMeters * heightInMeters);
       setBmi(parseFloat(bmiValue.toFixed(1)));
-      
+
       // Calculate BMR using Mifflin-St Jeor Equation
       let bmr;
       if (gender === 'male') {
@@ -29,7 +29,7 @@ const BMICalculator: React.FC = () => {
       } else {
         bmr = 10 * (weight || 0) + 6.25 * (height || 0) - 5 * (age || 0) - 161;
       }
-      
+
       // Apply activity multiplier
       let activityMultiplier;
       switch (activityLevel) {
@@ -40,16 +40,16 @@ const BMICalculator: React.FC = () => {
         case 'veryActive': activityMultiplier = 1.9; break;
         default: activityMultiplier = 1.55;
       }
-      
+
       let tdee = bmr * activityMultiplier;
-      
+
       // Adjust based on goal
       switch (goal) {
         case 'lose': tdee -= 500; break;  // Deficit for weight loss
         case 'gain': tdee += 500; break;  // Surplus for weight gain
         default: break;  // Maintain stays the same
       }
-      
+
       setCalories(Math.round(tdee));
     }
   };
@@ -60,7 +60,7 @@ const BMICalculator: React.FC = () => {
     if (bmi < 30) return 'Overweight';
     return 'Obesity';
   };
-  
+
   const getGoalText = (): string => {
     switch (goal) {
       case 'lose': return 'weight loss';
@@ -77,7 +77,7 @@ const BMICalculator: React.FC = () => {
           <Calculator className="h-8 w-8 text-sakura-500 mr-3" />
           <h2 className="text-2xl font-medium">BMI & Calorie Calculator</h2>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Input section */}
           <div className="space-y-5">
@@ -94,7 +94,7 @@ const BMICalculator: React.FC = () => {
                 onChange={(e) => setHeight(e.target.value ? Number(e.target.value) : '')}
               />
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium mb-1" htmlFor="weight">
                 Weight (kg)
@@ -108,7 +108,7 @@ const BMICalculator: React.FC = () => {
                 onChange={(e) => setWeight(e.target.value ? Number(e.target.value) : '')}
               />
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium mb-1" htmlFor="age">
                 Age
@@ -122,7 +122,7 @@ const BMICalculator: React.FC = () => {
                 onChange={(e) => setAge(e.target.value ? Number(e.target.value) : '')}
               />
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium mb-1">Gender</label>
               <div className="flex space-x-4">
@@ -147,7 +147,7 @@ const BMICalculator: React.FC = () => {
               </div>
             </div>
           </div>
-          
+
           {/* Additional inputs and results */}
           <div className="space-y-5">
             <div>
@@ -156,7 +156,7 @@ const BMICalculator: React.FC = () => {
               </label>
               <select
                 id="activity"
-                className="w-full p-3 rounded-lg border border-rice-200 focus:border-sakura-400 focus:ring-1 focus:ring-sakura-400 outline-none transition"
+                className="w-full p-3 text-[0.9rem] sm:text-[1rem] rounded-lg border border-rice-200 focus:border-sakura-400 focus:ring-1 focus:ring-sakura-400 outline-none transition"
                 value={activityLevel}
                 onChange={(e) => setActivityLevel(e.target.value)}
               >
@@ -167,31 +167,31 @@ const BMICalculator: React.FC = () => {
                 <option value="veryActive">Extra Active (physical job & hard exercise)</option>
               </select>
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium mb-1">Your Goal</label>
               <div className="grid grid-cols-3 gap-2">
                 <button
-                  className={`p-3 rounded-lg border ${goal === 'lose' ? 'bg-sakura-100 border-sakura-300' : 'border-rice-200 hover:bg-rice-50'}`}
+                  className={`p-3 text-[0.8rem] sm:text-[1rem] rounded-lg border ${goal === 'lose' ? 'bg-sakura-100 border-sakura-300' : 'border-rice-200 hover:bg-rice-50'}`}
                   onClick={() => setGoal('lose')}
                 >
                   Lose Weight
                 </button>
                 <button
-                  className={`p-3 rounded-lg border ${goal === 'maintain' ? 'bg-matcha-100 border-matcha-300' : 'border-rice-200 hover:bg-rice-50'}`}
+                  className={`p-3 text-[0.8rem] sm:text-[1rem] rounded-lg border ${goal === 'maintain' ? 'bg-matcha-100 border-matcha-300' : 'border-rice-200 hover:bg-rice-50'}`}
                   onClick={() => setGoal('maintain')}
                 >
                   Maintain
                 </button>
                 <button
-                  className={`p-3 rounded-lg border ${goal === 'gain' ? 'bg-rice-100 border-rice-300' : 'border-rice-200 hover:bg-rice-50'}`}
+                  className={`p-3 text-[0.8rem] sm:text-[1rem] rounded-lg border ${goal === 'gain' ? 'bg-rice-100 border-rice-300' : 'border-rice-200 hover:bg-rice-50'}`}
                   onClick={() => setGoal('gain')}
                 >
                   Gain Muscle
                 </button>
               </div>
             </div>
-            
+
             <div className="pt-4">
               <button
                 className="w-full py-3 bg-sakura-500 text-white rounded-lg font-medium hover:bg-sakura-600 transition-colors duration-200 flex items-center justify-center cursor-pointer"
@@ -203,7 +203,7 @@ const BMICalculator: React.FC = () => {
             </div>
           </div>
         </div>
-        
+
         {/* Results section */}
         {bmi !== null && calories !== null && (
           <div className="mt-8 pt-6 border-t border-rice-200">
@@ -220,7 +220,7 @@ const BMICalculator: React.FC = () => {
                   BMI provides a simple numeric measure of your weight relative to height.
                 </p>
               </div>
-              
+
               <div className="p-5 bg-rice-50 rounded-xl">
                 <h3 className="text-lg font-medium mb-2">Daily Calories</h3>
                 <div className="flex items-end">
@@ -232,7 +232,7 @@ const BMICalculator: React.FC = () => {
                 </p>
               </div>
             </div>
-            
+
             <div className="mt-6 text-center">
               <p className="text-sm text-muted-foreground">
                 These calculations are estimates based on general formulas. For personalized advice, consult with a healthcare professional.

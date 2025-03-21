@@ -9,9 +9,9 @@ import { Analytics } from "@vercel/analytics/react"
 import CookieBanner from "@/components/cookieBanner/CookieBanner";
 import ConsentScripts from "@/components/consentScripts/ConsentScripts";
 
-// const playpen_Sans = Playpen_Sans({
-//   variable: "--font-playpen",
-//   weight: '600',
+// const jua = Jua({
+//   variable: "--font-jua",
+//   weight: '400',
 //   subsets: ["latin"],
 // });
 
@@ -21,8 +21,8 @@ import ConsentScripts from "@/components/consentScripts/ConsentScripts";
 //   subsets: ["latin"],
 // });
 
-const jua = Playpen_Sans({
-  variable: "--font-jua",
+const playpen_sans = Playpen_Sans({
+  variable: "--font-playpen-sans",
   weight: '600',
   subsets: ["latin"],
 });
@@ -67,7 +67,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="notranslate" translate="no">
-      <body className={`${jua.className} antialiased max-w-8xl`}>
+      <body className={`${playpen_sans.className} antialiased max-w-8xl`}>
         <Navbar />
         {children}
         <Toaster />

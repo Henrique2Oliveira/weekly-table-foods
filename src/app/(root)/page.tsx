@@ -1,3 +1,4 @@
+import BMICalculator from "@/components/bmiCalculator/BMICalculator";
 import Container from "@/components/containerProps/Container";
 import FeedbackForm from "@/components/feedbackForum/FeedbackForum";
 import Hero from "@/components/hero/Hero";
@@ -12,6 +13,7 @@ export default function Home() {
         <Hero />
         <TableTitleDate />
         <Table />
+        <BMICalculator />
         <FeedbackForm />
         <HeroSection />
       </Container>

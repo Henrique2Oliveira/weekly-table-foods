@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import Link from "next/link";
 // import { Checkbox } from "@/components/ui/checkbox"
 import { FoodCardProps } from '@/utils/types';
+import { track } from '@vercel/analytics';
 
 const daysOfTheWeek: string[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -56,6 +57,7 @@ const Table = () => {
 
   const handleMealClick = async (dayIndex: number, mealType: "breakfast" | "lunch" | "dinner") => {
     const key = `${dayIndex}-${mealType}`;
+    track('Click on Single Meal Button', { key: key });
     if (loadingMeals[key]) return;
 
     setLoadingMeals((prevState) => ({ ...prevState, [key]: true }));
@@ -73,7 +75,7 @@ const Table = () => {
 
   /** ✅ Handle changing all meals in a row */
   const handleRowUpdate = async (mealType: "breakfast" | "lunch" | "dinner") => {
-
+    track('Click on Row Meals Button', { mealType: mealType });
     setWeeklyMealPlan((prevPlan) =>
       prevPlan.map((dayPlan) => ({
         ...dayPlan,
@@ -94,6 +96,7 @@ const Table = () => {
   };
 
   const handleColumnUpdate = async (dayIndex: number) => {
+    track('Click on Column Meals Button', { dayIndex: dayIndex });
     setWeeklyMealPlan((prevPlan) =>
       prevPlan.map((dayPlan, index) =>
         index === dayIndex
@@ -117,6 +120,7 @@ const Table = () => {
   };
 
   const handleSavePlan = () => {
+    track('Click on Save Plan Button');
     localStorage.setItem("mealPlan", JSON.stringify(weeklyMealPlan));
     toast("Your meal plan has been successfully saved!", {
       description: "You can now access it anytime, even after reloading the page.",
@@ -165,7 +169,7 @@ const Table = () => {
   return (
     <div>
       <div className="max-w-[100vw] sm:max-w-[80vw] mx-auto overflow-x-auto">
-        <table className="mx-auto my-5 max-w-1 ">
+        <table className="mx-auto my-5 max-w-1 p-145">
           <thead>
             <tr className="bg-[#F3F8F3]">
               <th className="text-left rounded-tl-2xl"> </th>
@@ -221,9 +225,9 @@ const Table = () => {
                           </div>
                         )}
 
-                        <div className="absolute bottom-2 right-4 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] sm:p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
+                        <div className="absolute bottom-1.5 right-4 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] sm:p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
                           {(meal?.name && !isLoading && !isFetching) &&
-                            <Link className="text-gray-500 " target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}>
+                            <Link className="text-gray-500 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}>
                               How to make?
                             </Link>}
                         </div>

@@ -35,8 +35,8 @@ const HeroSection = () => {
   }, [index]);
 
   return (
-    <div className="py-10 my-10 justify-items-center text-center" translate='yes'>
-      <h3 className="text-5xl text-gray-800">
+    <div className="py-10 my-20 justify-items-center text-center" translate='yes'>
+      <h3 className="text-5xl text-gray-800 line">
         <span className='text-7xl'>Made for:</span>{' '}
         <br />
         <motion.div

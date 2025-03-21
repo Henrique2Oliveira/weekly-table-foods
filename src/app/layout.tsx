@@ -8,7 +8,6 @@ import { Analytics } from "@vercel/analytics/react"
 
 import CookieBanner from "@/components/cookieBanner/CookieBanner";
 import ConsentScripts from "@/components/consentScripts/ConsentScripts";
-import Hotjar from "@/components/hotjarComp/Hotjar";
 
 // const playpen_Sans = Playpen_Sans({
 //   variable: "--font-playpen",
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
   description: "Organize your weekly meals with our intuitive meal planner. Plan nutritious meals for the entire week effortlessly.",
   openGraph: {
     type: "website",
-    url: "https://weekly-table-foods.vercel.app/",
+    url: "https://www.weeklytablefoods.com/",
     title: "Weekly Meal Planner - Plan Your Meals with Ease",
     description: "Organize your weekly meals with our intuitive meal planner. Plan nutritious meals for the entire week effortlessly.",
     images: [
@@ -73,8 +72,7 @@ export default function RootLayout({
         {children}
         <Toaster />
         <CookieBanner />
-        <Hotjar />
-        <ConsentScripts /> {/* ✅ Agora os scripts só rodam no cliente */}
+        <ConsentScripts /> 
         <Analytics />
         <Footer />
       </body>

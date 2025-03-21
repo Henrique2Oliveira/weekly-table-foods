@@ -17,9 +17,6 @@ export default function Home() {
         <BMICalculator />
         <FeedbackForm />
         <HeroSection />
-
-      
-
       </Container>
     </div>
   );

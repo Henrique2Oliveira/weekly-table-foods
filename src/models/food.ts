@@ -1,12 +1,19 @@
 import mongoose, { Schema, Document } from "mongoose";
 
+// Define the ingredient interface
+interface IIngredient {
+  name: string;
+  quantity: number;
+  unit: string;
+}
+
 interface IFood extends Document {
   name: string;
   type: "veg" | "meat" | "fish" | "dessert";
   breakfast: boolean;
   origin?: string;
   description: string;
-  ingredients: string[];
+  ingredients: IIngredient[];
   preparation: string;
   price: number;
   calories: number;
@@ -19,7 +26,13 @@ const FoodSchema: Schema = new Schema(
     breakfast: { type: Boolean, required: true },
     origin: { type: String },
     description: { type: String, required: true },
-    ingredients: { type: [String], required: true },
+    ingredients: [
+      {
+        name: { type: String, required: true },
+        quantity: { type: Number, required: true },
+        unit: { type: String, required: true }
+      }
+    ],
     preparation: { type: String, required: true },
     price: { type: Number, required: true },
     calories: { type: Number, required: true },

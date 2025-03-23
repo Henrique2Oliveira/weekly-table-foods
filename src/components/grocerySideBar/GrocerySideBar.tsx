@@ -3,14 +3,16 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ShoppingCart, X } from "lucide-react";
+import { Checkbox } from "../ui/checkbox";
 
-interface GroceryItem {
+interface IIngredient {
   name: string;
   quantity: number;
+  unit: string;
 }
 
 interface SidebarProps {
-  groceryList: GroceryItem[];
+  groceryList: IIngredient[]; // Updated to use the new ingredient format
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
@@ -20,7 +22,9 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
     <div>
       {/* Button to open sidebar */}
       <button onClick={() => setIsOpen(!isOpen)}>
-        <p><ShoppingCart className="inline" color="#edbe40" /> Shopping List</p>
+        <p>
+          <ShoppingCart className="inline" color="#edbe40" /> Shopping List
+        </p>
       </button>
 
       {/* Sidebar */}
@@ -28,7 +32,7 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
         initial={{ x: "100%" }}
         animate={{ x: isOpen ? 0 : "100%" }}
         transition={{ duration: 0.3 }}
-        className="fixed overflow-y-auto top-0 right-0 w-64 h-full bg-white shadow-xl p-5 z-50"
+        className="fixed overflow-y-auto top-0 right-0 w-70 h-full bg-white shadow-xl p-5 z-50"
       >
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-semibold">Grocery List</h2>
@@ -43,7 +47,7 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
           <ul>
             {groceryList.map((item, index) => (
               <li key={index} className="border-b py-2">
-                {item.quantity}x {item.name}
+                <Checkbox/> {item.quantity} {item.unit} of {item.name}
               </li>
             ))}
           </ul>

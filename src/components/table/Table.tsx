@@ -13,11 +13,11 @@ import { Flame, Youtube } from "lucide-react";
 import Sidebar from "../grocerySideBar/GrocerySideBar";
 
 const daysOfTheWeek: string[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-
-const groceryItems = [
-  { name: "test2", quantity: 3 },
-  { name: "test", quantity: 2 },
-];
+interface GroceryItem {
+  name: string;
+  quantity: number;
+  unit: string;
+}
 
 
 const getMultipleMeals = async (category: "breakfast" | "lunch" | "dinner", size: number, calories: number): Promise<FoodCardProps[]> => {
@@ -49,6 +49,7 @@ const Table = () => {
 
   const [loadingMeals, setLoadingMeals] = useState<{ [key: string]: boolean }>({});
   const [isFetching, setIsFetching] = useState(false);
+  const [groceryItems, setGroceryItems] = useState<GroceryItem[]>([]);
 
   const fetchMeals = async () => {
     setIsFetching(true);
@@ -66,7 +67,42 @@ const Table = () => {
       }))
     );
     setIsFetching(false);
+    updateGroceryList(); // Update the grocery list when a meal is selected
   };
+
+  const updateGroceryList = () => {
+    const ingredientCount: { [key: string]: { quantity: number; unit: string } } = {};
+
+    // Loop through the meals and gather ingredients
+    weeklyMealPlan.forEach((dayPlan) => {
+      ["breakfast", "lunch", "dinner"].forEach((mealType) => {
+        const meal = dayPlan[mealType as keyof typeof dayPlan];
+
+        // Ensure ingredients is an array of Ingredient objects
+        meal?.ingredients?.forEach((ingredient) => {
+          const { name, quantity, unit } = ingredient;
+
+          // Check if ingredient already exists in ingredientCount
+          if (ingredientCount[name]) {
+            ingredientCount[name].quantity += quantity;
+          } else {
+            ingredientCount[name] = { quantity, unit };
+          }
+        });
+      });
+    });
+
+    // Convert the ingredient count object to an array format
+    const groceryList = Object.entries(ingredientCount).map(([name, { quantity, unit }]) => ({
+      name,
+      quantity,
+      unit,
+    })).sort((a, b) => a.name.localeCompare(b.name)); // Sort alphabetically by name
+
+
+    setGroceryItems(groceryList); // Set the grocery items state
+  };
+
 
   const handleMealClick = async (dayIndex: number, mealType: "breakfast" | "lunch" | "dinner") => {
     const key = `${dayIndex}-${mealType}`;
@@ -84,6 +120,7 @@ const Table = () => {
     );
 
     setLoadingMeals((prevState) => ({ ...prevState, [key]: false }));
+    updateGroceryList(); // Update the grocery list when a meal is selected
   };
 
   /** ✅ Handle changing all meals in a row */
@@ -105,7 +142,7 @@ const Table = () => {
         [mealType]: newMeal || null,
       }))
     );
-
+    updateGroceryList(); // Update the grocery list when a meal is selected
   };
 
   const handleColumnUpdate = async (dayIndex: number) => {
@@ -129,7 +166,7 @@ const Table = () => {
           : dayPlan
       )
     );
-
+    updateGroceryList(); // Update the grocery list when a meal is selected
   };
 
   const handleSavePlan = () => {
@@ -149,21 +186,6 @@ const Table = () => {
     }
   };
 
-  // Criar lista de ingredientes única para evitar duplicação
-  // const getGroceryList = (): { [key: string]: number } => {
-  //   const ingredientCount: { [key: string]: number } = {};
-
-  //   weeklyMealPlan.forEach((dayPlan) => {
-  //     ["breakfast", "lunch", "dinner"].forEach((mealType) => {
-  //       const meal = dayPlan[mealType as keyof typeof dayPlan];
-  //       meal?.ingredients?.forEach((ingredient) => {
-  //         ingredientCount[ingredient] = (ingredientCount[ingredient] || 0) + 1;
-  //       });
-  //     });
-  //   });
-
-  //   return ingredientCount;
-  // };
 
   // Calculate the total budget (sum of all meal prices)
   // const totalBudget = weeklyMealPlan.reduce((total, dayPlan) => {

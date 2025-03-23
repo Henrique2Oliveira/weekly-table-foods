@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
       let minCalories:number;
 
       if(isBreakfast){ //for breakfast meal querys search a little lower on the pivot
-        minCalories = 500; // Higher 500
+        minCalories = Math.floor((calories / 3) * 0.45); // Higher 500
       }
       else{
         minCalories = Math.floor((calories / 3) * 0.8);

@@ -15,6 +15,8 @@ import Sidebar from "../grocerySideBar/GrocerySideBar";
 const daysOfTheWeek: string[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 const groceryItems = [
+  { name: "test2", quantity: 3 },
+  { name: "test", quantity: 2 },
 ];
 
 

@@ -35,7 +35,7 @@ const getMultipleMeals = async (category: "breakfast" | "lunch" | "dinner", size
 
 const Table = () => {
 
-  const [sliderValue, setSliderValue] = useState(1400); // Initial value
+  const [sliderValue, setSliderValue] = useState(2000); // Initial value
 
   const [weeklyMealPlan, setWeeklyMealPlan] = useState<
     { breakfast: FoodCardProps | null; lunch: FoodCardProps | null; dinner: FoodCardProps | null }[]
@@ -260,7 +260,7 @@ const Table = () => {
                           </div>
                         )}
 
-                        <div className="absolute bottom-3.5 right-5.5 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] sm:p-1 opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75 ">
+                        <div className="absolute bottom-3.5 right-5.5 sm:bottom-0 sm:right-2 z-15 text-[0.8rem] sm:text-[0.7rem] sm:p-1 opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75 ">
                           {(meal?.name && !isLoading && !isFetching) &&
                             <Link className="text-gray-500 sm:text-sakura-600 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}
                               onClick={() => track("Click on How to Make Button")}>
@@ -326,8 +326,8 @@ const Table = () => {
             <Flame color="#f2cf68" fill="#f2cf68" size={19} />
             <Slider
               className="w-50 mx-4"
-              defaultValue={[1500]}
-              max={2300}
+              defaultValue={[2000]}
+              max={2700}
               min={1000}
               step={20}
               onValueChange={(value) => setSliderValue(value[0])} // Extracts the first value
@@ -353,19 +353,6 @@ const Table = () => {
       </div>
         */}
 
-      {/* Grocery List */}
-      {/* <div className="mt-8 m-5">
-        <h2 className="text-lg font-semibold mb-2">🛒 Grocery List:</h2>
-        <ul className="grid gap-1 grid-cols-2 sm:grid-cols-5">
-          {Object.entries(getGroceryList())
-            .sort(([a], [b]) => a.localeCompare(b))
-            .map(([ingredient, count], index) => (
-              <li key={index} className="text-gray-700">
-                <Checkbox  /> {count}x {ingredient}
-              </li>
-            ))}
-        </ul>
-      </div> */}
 
     </div >
   );

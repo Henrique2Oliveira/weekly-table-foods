@@ -25,14 +25,7 @@ export async function GET(req: NextRequest) {
     let calorieFilter = {};
     if (!isNaN(calories) && calories > 0) {
 
-      let minCalories:number;
-
-      if(isBreakfast){ //for breakfast meal querys search a little lower on the pivot
-        minCalories = Math.floor((calories / 3) * 0.45); // Higher 500
-      }
-      else{
-        minCalories = Math.floor((calories / 3) * 0.8);
-      }
+      const minCalories = Math.floor((calories / 3) * 0.7);
       const maxCalories = Math.ceil((calories / 3) * 1.2);
       calorieFilter = { calories: { $gte: minCalories, $lte: maxCalories } };
     }

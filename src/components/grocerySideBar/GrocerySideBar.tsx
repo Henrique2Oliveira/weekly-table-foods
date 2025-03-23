@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ShoppingCart, X } from "lucide-react";
-import { Checkbox } from "../ui/checkbox";
+import { NotepadText, X } from "lucide-react";
 
 interface IIngredient {
   name: string;
@@ -21,9 +20,9 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
   return (
     <div>
       {/* Button to open sidebar */}
-      <button onClick={() => setIsOpen(!isOpen)}>
-        <p>
-          <ShoppingCart className="inline" color="#edbe40" /> Shopping List
+      <button className="hover:cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
+        <p >
+          <NotepadText className="inline hover:cursor-pointer" color="black" size={30} /> Grocery List
         </p>
       </button>
 
@@ -32,10 +31,10 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
         initial={{ x: "100%" }}
         animate={{ x: isOpen ? 0 : "100%" }}
         transition={{ duration: 0.3 }}
-        className="fixed overflow-y-auto top-0 right-0 w-70 h-full bg-white shadow-xl p-5 z-50"
+        className="fixed overflow-y-auto top-0 right-0 w-70 sm:w-90 h-full bg-white shadow-xl p-5 z-50"
       >
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-semibold">Grocery List</h2>
+          <h2 className="text-lg font-semibold">🛒Grocery List</h2>
           <button onClick={() => setIsOpen(false)}>
             <X size={24} />
           </button>
@@ -47,7 +46,7 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
           <ul>
             {groceryList.map((item, index) => (
               <li key={index} className="border-b py-2">
-                <Checkbox/> {item.quantity} {item.unit} of {item.name}
+                {Math.ceil(item.quantity)} {item.unit} of {item.name}
               </li>
             ))}
           </ul>

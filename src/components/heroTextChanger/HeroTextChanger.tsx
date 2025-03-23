@@ -25,7 +25,7 @@ const HeroSection = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setIndex((prevIndex) => (prevIndex + 1) % phrases.length);
-    }, 3000); // Change phrase every 3 seconds
+    }, 1700); // Change phrase every 3 seconds
 
     return () => clearInterval(interval); // Clean up interval on component unmount
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -37,14 +37,14 @@ const HeroSection = () => {
   }, [index]);
 
   return (
-    <div className="py-10 my-20 mx-5 sm:mx-0 justify-items-center text-center" translate='yes'>
+    <div className="py-10 pb-30 my-20 mx-5 sm:mx-0 justify-items-center text-center" translate='yes'>
       <h3 className="sm:text-6xl text-4xl text-gray-800 line ">
         <span className='sm:text-7xl text-5xl'>Made for:</span>{' '}
         <br />
         <motion.div
           key={currentPhrase} // To trigger animation on every phrase change
-          initial={{ opacity: 0, scale: 0.9, rotateY: -60}}
-          animate={{ opacity: 1, scale: 1, rotateY: 0}}
+          initial={{ opacity: 0, scale: 0.9, rotateY: -60 }}
+          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
           exit={{ opacity: 0, scale: 0.7 }}
           transition={{ duration: 0.5 }}
           className='text-sakura-600'

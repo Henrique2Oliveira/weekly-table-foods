@@ -6,14 +6,21 @@ import Meal from "@/components/mealTemplate/Meal";
 import { toast } from "sonner";
 import Link from "next/link";
 // import { Checkbox } from "@/components/ui/checkbox"
-import { FoodCardProps } from '@/utils/types';
+import { FoodCardProps } from '@/lib/utils/types';
 import { track } from '@vercel/analytics';
+import { Slider } from "../ui/slider";
+import { Flame, Youtube } from "lucide-react";
+import Sidebar from "../grocerySideBar/GrocerySideBar";
 
 const daysOfTheWeek: string[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-const getMultipleMeals = async (category: "breakfast" | "lunch" | "dinner", size: number): Promise<FoodCardProps[]> => {
+const groceryItems = [
+];
+
+
+const getMultipleMeals = async (category: "breakfast" | "lunch" | "dinner", size: number, calories: number): Promise<FoodCardProps[]> => {
   try {
-    const response = await fetch(`/api/food?type=${category}&size=${size}`);
+    const response = await fetch(`/api/food?type=${category}&size=${size}&calories=${calories}`);
     if (!response.ok) {
       throw new Error("Failed to fetch meals");
     }
@@ -25,6 +32,9 @@ const getMultipleMeals = async (category: "breakfast" | "lunch" | "dinner", size
 };
 
 const Table = () => {
+
+  const [sliderValue, setSliderValue] = useState(1400); // Initial value
+
   const [weeklyMealPlan, setWeeklyMealPlan] = useState<
     { breakfast: FoodCardProps | null; lunch: FoodCardProps | null; dinner: FoodCardProps | null }[]
   >(
@@ -42,8 +52,8 @@ const Table = () => {
     setIsFetching(true);
     track('Click on new plan fetchMeals Button');
     const [breakfasts, others] = await Promise.all([
-      getMultipleMeals("breakfast", 7),
-      getMultipleMeals("lunch", 14),
+      getMultipleMeals("breakfast", 7, sliderValue),
+      getMultipleMeals("lunch", 14, sliderValue),
     ]);
 
     setWeeklyMealPlan(
@@ -63,7 +73,7 @@ const Table = () => {
 
     setLoadingMeals((prevState) => ({ ...prevState, [key]: true }));
 
-    const newMeal = await getMultipleMeals(mealType, 1);
+    const newMeal = await getMultipleMeals(mealType, 1, sliderValue);
 
     setWeeklyMealPlan((prevPlan) =>
       prevPlan.map((dayPlan, index) =>
@@ -85,7 +95,7 @@ const Table = () => {
     );
 
     // Fetch 1 unique random meal for the entire row
-    const [newMeal] = await getMultipleMeals(mealType, 1);
+    const [newMeal] = await getMultipleMeals(mealType, 1, sliderValue);
 
     setWeeklyMealPlan((prevPlan) =>
       prevPlan.map((dayPlan) => ({
@@ -106,9 +116,9 @@ const Table = () => {
       )
     );
 
-    const [newBreakfast] = await getMultipleMeals("breakfast", 1);
-    const [newLunch] = await getMultipleMeals("lunch", 1);
-    const [newDinner] = await getMultipleMeals("dinner", 1);
+    const [newBreakfast] = await getMultipleMeals("breakfast", 1, sliderValue);
+    const [newLunch] = await getMultipleMeals("lunch", 1, sliderValue);
+    const [newDinner] = await getMultipleMeals("dinner", 1, sliderValue);
 
     setWeeklyMealPlan((prevPlan) =>
       prevPlan.map((dayPlan, index) =>
@@ -137,7 +147,7 @@ const Table = () => {
     }
   };
 
-  //Criar lista de ingredientes única para evitar duplicação
+  // Criar lista de ingredientes única para evitar duplicação
   // const getGroceryList = (): { [key: string]: number } => {
   //   const ingredientCount: { [key: string]: number } = {};
 
@@ -169,7 +179,7 @@ const Table = () => {
 
   return (
     <div>
-      <div className="max-w-[100vw] lg:max-w-[80vw] mx-auto overflow-x-auto">
+      <div className="max-w-[100vw] mx-auto overflow-x-auto">
         <table className="mx-auto my-5 max-w-1 p-145">
           <thead>
             <tr className="bg-[#F3F8F3]">
@@ -226,11 +236,11 @@ const Table = () => {
                           </div>
                         )}
 
-                        <div className="absolute bottom-1.5 right-4 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] sm:p-1 rounded-b-lg hover:underline opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75">
+                        <div className="absolute bottom-3.5 right-5.5 sm:bottom-0 sm:right-2 z-5 text-[0.8rem] sm:text-[0.7rem] sm:p-1 opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75 ">
                           {(meal?.name && !isLoading && !isFetching) &&
-                            <Link className="text-gray-500 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}
+                            <Link className="text-gray-500 sm:text-sakura-600 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}
                               onClick={() => track("Click on How to Make Button")}>
-                              How to make?
+                              <Youtube className="inline" size={25} />?
                             </Link>}
                         </div>
                       </motion.div>
@@ -251,7 +261,9 @@ const Table = () => {
 
                 return (
                   <td key={colIndex} className="p-4 text-center text-[#8a8a8a] bg-[#FEFDFC]">
-                    {!isFetching && totalCalories > 0 ? `${totalCalories} / ${totalCalories + 110} kcal` : "Loading..."}
+                    {!isFetching && totalCalories > 0 ? `${totalCalories} cal` : "Loading..."}
+                    <br />
+                    <p className="text-[0.7rem]">{sliderValue - totalCalories > 0 ? "+" + (sliderValue - totalCalories) + " cal for snacks" : ""}</p>
                   </td>
                 );
               })}
@@ -260,26 +272,54 @@ const Table = () => {
         </table>
       </div>
 
-      <div className="flex justify-center mt-5 gap-4">
-        <motion.button
-          onClick={fetchMeals}
-          disabled={isFetching}
-          className={`py-2 px-4 rounded-full text-matcha-700 cursor-pointer transition ${isFetching ? "bg-gray-300 cursor-not-allowed" : "bg-matcha-200 hover:bg-matcha-300"
-            }`}
-          whileTap={{ scale: isFetching ? 1 : 0.9 }}
-        >
-          {isFetching ? "Loading..." : "New Plan"}
-        </motion.button>
+      <div className="flex sm:flex-row flex-col items-center justify-center mt-5 gap-4">
 
-        <motion.button
-          onClick={handleSavePlan}
-          className="py-2 px-4 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-700 cursor-pointer transition"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-        >
-          Save Plan
-        </motion.button>
+        <div className="inline-block">
+          <motion.button
+            onClick={fetchMeals}
+            disabled={isFetching}
+            whileHover={{ scale: 1.1 }}
+            className={`py-2 px-4 m-1 rounded-full text-white cursor-pointer transition ${isFetching ? "bg-green-500 cursor-not-allowed" : "bg-green-500 hover:bg-green-400"
+              }`}
+            whileTap={{ scale: isFetching ? 1 : 0.9 }}
+          >
+            {isFetching ? "Loading..." : "New Plan"}
+          </motion.button>
+
+          <motion.button
+            onClick={handleSavePlan}
+            className="py-2 px-4 m-1 rounded-full bg-sakura-500 hover:bg-sakura-400 text-white cursor-pointer transition"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+          >
+            Save Plan
+          </motion.button>
+        </div>
+
+        <div>
+
+          <div className="flex flex-row items-center" >
+            <Flame color="#f2cf68" fill="#f2cf68" size={19} />
+            <Slider
+              className="w-50 mx-4"
+              defaultValue={[1500]}
+              max={2300}
+              min={1000}
+              step={20}
+              onValueChange={(value) => setSliderValue(value[0])} // Extracts the first value
+            />
+            <Flame color="#f2cf68" fill="#f2cf68" size={40} />
+
+          </div>
+          <p className="text-center pr-5 text-gray-500">
+            Daily Calorie Goal: <span className="text-black">{sliderValue}</span>
+          </p>
+
+        </div>
+
+        <Sidebar groceryList={groceryItems} />
       </div>
+
 
       {/* Budget Display */}
       {/* <div className="flex justify-center mt-5">

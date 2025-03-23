@@ -1,5 +1,5 @@
 "use client";
-import { useCookieConsent } from "@/utils/useCookieConsent";
+import { useCookieConsent } from "@/lib/utils/useCookieConsent";
 import Script from "next/script";
 
 export default function ConsentScripts() {

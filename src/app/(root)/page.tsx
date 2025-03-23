@@ -1,3 +1,4 @@
+import BenefitsGrid from "@/components/benefitsGrid/BenefitsGrid";
 import BMICalculator from "@/components/bmiCalculator/BMICalculator";
 import Container from "@/components/containerProps/Container";
 import FeedbackForm from "@/components/feedbackForum/FeedbackForum";
@@ -15,6 +16,7 @@ export default function Home() {
         <TableTitleDate />
         <Table />
         <BMICalculator />
+        <BenefitsGrid/>
         <FeedbackForm />
         <HeroSection />
       </Container>

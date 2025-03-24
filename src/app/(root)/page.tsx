@@ -5,6 +5,7 @@ import FeedbackForm from "@/components/feedbackForum/FeedbackForum";
 import Hero from "@/components/hero/Hero";
 import HeroSection from "@/components/heroTextChanger/HeroTextChanger";
 import HowItWorks from "@/components/howItWorks/HowItWorks";
+import ProblemCTA from "@/components/problemCTA/ProblemCTA";
 import Table from "@/components/table/Table";
 import TableTitleDate from "@/components/tableTitleDate/TableTitleDate";
 
@@ -16,6 +17,7 @@ export default function Home() {
         <Hero />
         <TableTitleDate />
         <Table />
+        <ProblemCTA/>
         <BMICalculator />
         <HowItWorks/>
         <BenefitsGrid/>

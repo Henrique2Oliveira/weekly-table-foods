@@ -58,7 +58,7 @@ const BenefitsGrid: React.FC = () => {
     <div className="relative py-16 overflow-hidden">
       {/* Colorful background elements */}
       <div className=" relative z-10 mx-auto px-4 animate-fade-up delay-300">
-        <h2 className="text-2xl font-medium text-center mb-10">Benefits of Meal Planning</h2>
+        <h2 className="text-3xl font-medium text-center mb-10">Benefits of Meal Planning</h2>
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
           {benefits.map((benefit, index) => (
             <Card

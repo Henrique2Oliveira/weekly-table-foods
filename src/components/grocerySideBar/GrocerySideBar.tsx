@@ -57,7 +57,7 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
   return (
     <div>
       <button className="hover:cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
-        <p>
+        <p translate="yes">
           <NotepadText className="inline" color="black" size={30} /> Grocery List
         </p>
       </button>
@@ -88,7 +88,7 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
             <ul>
               {groceryList.map((item, index) => (
                 <li key={index} className="border-b py-2 flex items-center">
-                  <input type="checkbox" className="mr-2" />
+                  {/* <input type="checkbox" className="mr-2" /> */}
                   {Math.ceil(item.quantity)} {item.unit} of {item.name}
                 </li>
               ))}

@@ -101,7 +101,7 @@ const Table = () => {
     })).sort((a, b) => a.name.localeCompare(b.name)); // Sort alphabetically by name
 
 
-    setGroceryItems(groceryList); 
+    setGroceryItems(groceryList);
   };
 
 
@@ -263,11 +263,11 @@ const Table = () => {
                           </div>
                         )}
 
-                        <div className="absolute bottom-3.5 right-5.5 sm:bottom-0 sm:right-2 z-15 text-[0.8rem] sm:text-[0.7rem] sm:p-1 opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75 ">
+                        <div className="sm:absolute sm:bottom-0 sm:right-2 z-15 text-[0.8rem] sm:text-[0.7rem] sm:p-1 opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75 ">
                           {(meal?.name && !isLoading && !isFetching) &&
-                            <Link className="text-gray-500 sm:text-sakura-600 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}
+                            <Link className=" p-1.5  text-gray-500 sm:text-sakura-600 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}
                               onClick={() => track("Click on How to Make Button")}>
-                              <Youtube className="inline" size={25} />?
+                              <Youtube className="inline" size={25} /><span className="sm:sr-only">How to make</span>?
                             </Link>}
                         </div>
                       </motion.div>
@@ -306,8 +306,9 @@ const Table = () => {
             onClick={fetchMeals}
             disabled={isFetching}
             whileHover={{ scale: 1.1 }}
-            className={`py-2 px-4 m-1 rounded-full text-white cursor-pointer transition ${isFetching ? "bg-green-500 cursor-not-allowed" : "bg-green-500 hover:bg-green-400"
+            className={`py-2 px-4 mx-2 rounded-full text-white cursor-pointer transition ${isFetching ? "bg-green-500 cursor-not-allowed" : "bg-green-500 hover:bg-green-400"
               }`}
+            translate="yes"
             whileTap={{ scale: isFetching ? 1 : 0.9 }}
           >
             {isFetching ? "Loading..." : "New Plan"}
@@ -315,7 +316,8 @@ const Table = () => {
 
           <motion.button
             onClick={handleSavePlan}
-            className="py-2 px-4 m-1 rounded-full bg-sakura-500 hover:bg-sakura-400 text-white cursor-pointer transition"
+            className="py-2 px-4 mx-2 rounded-full bg-sakura-500 hover:bg-sakura-400 text-white cursor-pointer transition"
+            translate="yes"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
           >
@@ -338,7 +340,7 @@ const Table = () => {
             <Flame color="#f2cf68" fill="#f2cf68" size={40} />
 
           </div>
-          <p className="text-center pr-5 text-gray-500">
+          <p className="text-center pr-5 text-gray-500" translate="yes">
             Daily Calorie Goal: <span className="text-black">{sliderValue}</span>
           </p>
 

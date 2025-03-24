@@ -79,12 +79,6 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
           <p className="text-gray-500">No items in the list</p>
         ) : (
           <div ref={printRef}>
-            <button
-              onClick={handlePrint}
-              className="my-4 bg-blue-500 text-white py-2 px-4 rounded flex items-center"
-            >
-              <Printer className="mr-2" size={20} /> Print List
-            </button>
             <ul>
               {groceryList.map((item, index) => (
                 <li key={index} className="border-b py-2 flex items-center">
@@ -93,6 +87,12 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
                 </li>
               ))}
             </ul>
+            <button
+              onClick={handlePrint}
+              className="my-4 bg-blue-500 text-white py-2 px-4 rounded flex items-center"
+            >
+              <Printer className="mr-2" size={20} /> Print List
+            </button>
           </div>
         )}
       </motion.div>

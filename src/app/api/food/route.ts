@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "Invalid meal type." }, { status: 400 });
     }
 
-    if (isNaN(size) || (size < 1 || size >= 17)) {
+    if (isNaN(size) || (size < 1 || size >= 28)) {
       return NextResponse.json({ error: "Invalid sample size." }, { status: 400 });
     }
 

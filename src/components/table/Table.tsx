@@ -13,16 +13,16 @@ import { Flame, Youtube } from "lucide-react";
 import Sidebar from "../grocerySideBar/GrocerySideBar";
 
 const daysOfTheWeek: string[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
 interface GroceryItem {
   name: string;
   quantity: number;
   unit: string;
 }
 
-
 const getMultipleMeals = async (category: "breakfast" | "lunch" | "dinner", size: number, calories: number): Promise<FoodCardProps[]> => {
   try {
-    const response = await fetch(`/api/food?type=${category}&size=${size}&calories=${calories}`);
+    const response = await fetch(`/api/food?type=${category || "lunch"}&size=${size}&calories=${calories || 2000}`);
     if (!response.ok) {
       throw new Error("Failed to fetch meals");
     }
@@ -36,6 +36,9 @@ const getMultipleMeals = async (category: "breakfast" | "lunch" | "dinner", size
 const Table = () => {
 
   const [sliderValue, setSliderValue] = useState(2000); // Initial value
+  const [loadingMeals, setLoadingMeals] = useState<{ [key: string]: boolean }>({});
+  const [isFetching, setIsFetching] = useState(false);
+  const [groceryItems, setGroceryItems] = useState<GroceryItem[]>([]);
 
   const [weeklyMealPlan, setWeeklyMealPlan] = useState<
     { breakfast: FoodCardProps | null; lunch: FoodCardProps | null; dinner: FoodCardProps | null }[]
@@ -47,9 +50,7 @@ const Table = () => {
     }))
   );
 
-  const [loadingMeals, setLoadingMeals] = useState<{ [key: string]: boolean }>({});
-  const [isFetching, setIsFetching] = useState(false);
-  const [groceryItems, setGroceryItems] = useState<GroceryItem[]>([]);
+
 
   const fetchMeals = async () => {
     setIsFetching(true);
@@ -63,7 +64,7 @@ const Table = () => {
       daysOfTheWeek.map((_, index) => ({
         breakfast: breakfasts[index] || null,
         lunch: others[index] || null,
-        dinner: others[index + 7] || null,
+        dinner: others[index + 7] || null, //get the next 7 meals of the array
       }))
     );
     setIsFetching(false);
@@ -100,7 +101,7 @@ const Table = () => {
     })).sort((a, b) => a.name.localeCompare(b.name)); // Sort alphabetically by name
 
 
-    setGroceryItems(groceryList); // Set the grocery items state
+    setGroceryItems(groceryList); 
   };
 
 
@@ -184,6 +185,7 @@ const Table = () => {
     } else {
       fetchMeals();
     }
+    updateGroceryList();
   };
 
 
@@ -203,6 +205,7 @@ const Table = () => {
 
   return (
     <div>
+
       <div className="max-w-[100vw] mx-auto overflow-x-auto">
         <table className="mx-auto my-5 max-w-1 p-145">
           <thead>
@@ -327,7 +330,7 @@ const Table = () => {
             <Slider
               className="w-50 mx-4"
               defaultValue={[2000]}
-              max={2700}
+              max={2900}
               min={1000}
               step={20}
               onValueChange={(value) => setSliderValue(value[0])} // Extracts the first value

@@ -69,7 +69,13 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
         className="fixed overflow-y-auto top-0 right-0 w-70 sm:w-90 h-full bg-white shadow-xl p-5 z-50"
       >
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-semibold">🛒 Grocery List <br/>&#40;1 person&#41;</h2>
+          <h2 className="text-lg font-semibold">🛒 Grocery List </h2>
+          <button
+            onClick={handlePrint}
+            className="m-4 bg-blue-500 text-white py-1 px-2 rounded flex items-center"
+          >
+            <Printer className="mr-2" size={20} /> Print 
+          </button>
           <button onClick={() => setIsOpen(false)}>
             <X size={24} />
           </button>
@@ -87,12 +93,7 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
                 </li>
               ))}
             </ul>
-            <button
-              onClick={handlePrint}
-              className="my-4 bg-blue-500 text-white py-2 px-4 rounded flex items-center"
-            >
-              <Printer className="mr-2" size={20} /> Print List
-            </button>
+
           </div>
         )}
       </motion.div>

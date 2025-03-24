@@ -71,10 +71,7 @@ const Table = () => {
 
   const updateGroceryList = () => {
     const ingredientCount: { [key: string]: { quantity: number; unit: string } } = {};
-    const savedGroceryList = localStorage.getItem("groceryList");
-    if (savedGroceryList) {
-      setGroceryItems(JSON.parse(savedGroceryList));
-    }
+
     weeklyMealPlan.forEach((dayPlan) => {
       ["breakfast", "lunch", "dinner"].forEach((mealType) => {
         const meal = dayPlan[mealType as keyof typeof dayPlan];
@@ -199,17 +196,20 @@ const Table = () => {
   // }, 0);
 
 
-  useEffect(() => {
-    loadSavedPlan();
+useEffect(() => {
+  loadSavedPlan();
 
-    // ✅ Load grocery list from localStorage
-    const savedGroceryList = localStorage.getItem("groceryList");
-    if (savedGroceryList) {
-      setGroceryItems(JSON.parse(savedGroceryList));
-    }
+  // ✅ Load grocery list from localStorage
+  const savedGroceryList = localStorage.getItem("groceryList");
+  console.log(savedGroceryList);
+  
+  if (savedGroceryList) {
+    setGroceryItems(JSON.parse(savedGroceryList));
+  }
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, []);
+
 
   return (
     <div>

@@ -73,17 +73,16 @@ const Table = () => {
 
   const updateGroceryList = () => {
     const ingredientCount: { [key: string]: { quantity: number; unit: string } } = {};
-
-    // Loop through the meals and gather ingredients
+    const savedGroceryList = localStorage.getItem("groceryList");
+    if (savedGroceryList) {
+      setGroceryItems(JSON.parse(savedGroceryList));
+    }
     weeklyMealPlan.forEach((dayPlan) => {
       ["breakfast", "lunch", "dinner"].forEach((mealType) => {
         const meal = dayPlan[mealType as keyof typeof dayPlan];
 
-        // Ensure ingredients is an array of Ingredient objects
         meal?.ingredients?.forEach((ingredient) => {
           const { name, quantity, unit } = ingredient;
-
-          // Check if ingredient already exists in ingredientCount
           if (ingredientCount[name]) {
             ingredientCount[name].quantity += quantity;
           } else {
@@ -93,15 +92,16 @@ const Table = () => {
       });
     });
 
-    // Convert the ingredient count object to an array format
     const groceryList = Object.entries(ingredientCount).map(([name, { quantity, unit }]) => ({
       name,
       quantity,
       unit,
-    })).sort((a, b) => a.name.localeCompare(b.name)); // Sort alphabetically by name
-
+    })).sort((a, b) => a.name.localeCompare(b.name));
 
     setGroceryItems(groceryList);
+
+    // ✅ Save to localStorage
+    // localStorage.setItem("groceryList", JSON.stringify(groceryList));
   };
 
 
@@ -172,7 +172,10 @@ const Table = () => {
 
   const handleSavePlan = () => {
     track('Click on Save Plan Button');
+    // ✅ Save to localStorage
     localStorage.setItem("mealPlan", JSON.stringify(weeklyMealPlan));
+    localStorage.setItem("groceryList", JSON.stringify(groceryItems));
+
     toast("Your meal plan has been successfully saved!", {
       description: "You can now access it anytime, even after reloading the page.",
     });
@@ -200,6 +203,13 @@ const Table = () => {
 
   useEffect(() => {
     loadSavedPlan();
+
+    // ✅ Load grocery list from localStorage
+    const savedGroceryList = localStorage.getItem("groceryList");
+    if (savedGroceryList) {
+      setGroceryItems(JSON.parse(savedGroceryList));
+    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

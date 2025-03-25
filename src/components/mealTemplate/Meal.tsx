@@ -20,20 +20,20 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
     }
   };
 
-  const getTypeColor = (type: FoodType) => {
-    switch (type) {
-      case 'veg':
-        return 'bg-matcha-100 text-matcha-700';
-      case 'fish':
-        return 'bg-blue-100 text-blue-700';
-      case 'meat':
-        return 'bg-amber-100 text-amber-700';
-      case 'dessert':
-        return 'bg-sakura-100 text-sakura-700';
-      default:
-        return '';
-    }
-  };
+const getTypeColor = (type: FoodType) => {
+  switch (type) {
+    case 'veg':
+      return 'bg-matcha-100 text-matcha-700 dark:bg-green-800 dark:text-white mb-0.5';
+    case 'fish':
+      return 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-white mb-0.5';
+    case 'meat':
+      return 'bg-amber-100 text-amber-700 dark:bg-amber-800 dark:text-white mb-0.5';
+    case 'dessert':
+      return 'bg-sakura-100 text-sakura-700 dark:bg-pink-800 dark:text-white mb-0.5';
+    default:
+      return '';
+  }
+};
 
   // const getOriginTag = (origin?: CuisineOrigin) => {
   //   if (!origin || origin === 'other') return null;
@@ -79,7 +79,7 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
 
   return (
     <div
-      className="relative m-0 w-34 h-32 sm:h-40 sm:w-40 rounded-3xl border-1 border-[#F5EFE9] dark:border-[#303030] bg-white dark:bg-[#2e2e2e] z-2 flex flex-col items-start p-2 pb-4 pl-3 
+      className="relative m-0  mx-1 w-34 h-32 sm:h-40 sm:w-40 rounded-3xl border-1 border-[#F5EFE9] dark:border-[#363636] bg-white dark:bg-[#2e2e2e] z-2 flex flex-col items-start p-2 pb-4 pl-3 
         hover:drop-shadow-xl shadow-2xs
         duration-200 text-left"
     >

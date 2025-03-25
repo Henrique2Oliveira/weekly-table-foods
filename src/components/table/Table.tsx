@@ -217,12 +217,12 @@ const Table = () => {
       <div className="max-w-[100vw] mx-auto overflow-x-auto">
         <table className="mx-auto my-5 max-w-1 p-145">
           <thead>
-            <tr className="bg-[#F3F8F3] dark:bg-[#464646]">
+            <tr className="bg-[#F3F8F3] dark:bg-[#212121]">
               <th className="text-left rounded-tl-2xl"> </th>
               {daysOfTheWeek.map((day, index) => (
                 <th
                   key={index}
-                  className="p-4 font-light text-center text-[#273D2C] hover:bg-[#e0f2e0] dark:text-[#ededed] dark:hover:bg-[#282828] transition-colors cursor-pointer "
+                  className="p-4 font-light text-center text-[#273D2C]  hover:bg-[#e0f2e0] dark:text-[#ededed] dark:hover:bg-[#282828] transition-colors cursor-pointer "
                   onClick={() => handleColumnUpdate(index)}
                 >
                   {day}
@@ -233,7 +233,7 @@ const Table = () => {
           <tbody>
             {["breakfast", "lunch", "dinner"].map((mealType, rowIndex) => (
               <tr key={rowIndex} className="bg-white dark:sm:bg-[#333333] dark:bg-[#363636]">
-                <td className="sm:bg-[#F9F8F6] dark:sm:bg-[#333333] bg-[#ffffff] dark:bg-[#363636] border-b-1 p-0 sm:p-4 border-[#F5EFE9]  font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] dark:hover:bg-[#2d2e2d]  sm:whitespace-nowrap sm:rotate-0 -rotate-90"
+                <td className="sm:bg-[#F9F8F6] dark:sm:bg-[#252525] bg-[#ffffff] dark:bg-[#363636] border-b-1 p-0 sm:p-4 border-[#F5EFE9] dark:border-[#313131] font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] dark:hover:bg-[#2d2e2d]  sm:whitespace-nowrap sm:rotate-0 -rotate-90"
                   onClick={() => handleRowUpdate(mealType as "breakfast" | "lunch" | "dinner")}>
 
                   {mealType.charAt(0).toUpperCase() + mealType.slice(1)}
@@ -246,7 +246,7 @@ const Table = () => {
                   return (
                     <td
                       key={colIndex}
-                      className="relative border-b-1 p-1 sm:p-1.5 text-center border-[#F5EFE9] bg-[#FEFDFC] hover:bg-[#f6f5f4] dark:bg-[#393939] cursor-pointer transition-colors"
+                      className="relative border-b-1 p-1 sm:p-1.5 text-center border-[#F5EFE9] dark:border-[#313131] bg-[#FEFDFC] hover:bg-[#f6f5f4] dark:bg-[#313131] cursor-pointer transition-colors"
                     >
                       <motion.div
                         className="group"
@@ -273,9 +273,9 @@ const Table = () => {
 
                         <div className="sm:absolute sm:bottom-0 sm:right-2 z-15 text-[0.8rem] sm:text-[0.7rem] sm:p-1 opacity-100 sm:opacity-0 group-hover:opacity-100 duration-75 ">
                           {(meal?.name && !isLoading && !isFetching) &&
-                            <Link className="group p-1.5  text-gray-500 sm:text-sakura-600 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}
+                            <Link className="group p-1.5  text-gray-500 dark:text-gray-300  sm:text-sakura-600 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}
                               onClick={() => track("Click on How to Make Button")}>
-                              <Youtube className="inline group-hover:text-sakura-600" size={24} /><span className="sm:sr-only"> How to make</span>?
+                              <Youtube className="inline group-hover:text-sakura-600" size={22} /><span className="sm:sr-only"> How to make</span>?
                             </Link>}
                         </div>
                       </motion.div>

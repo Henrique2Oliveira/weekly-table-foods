@@ -13,7 +13,7 @@ import {
 
 const ProblemCTA: React.FC = () => {
   return (
-    <div className="container mx-auto px-4 py-8 my-12 animate-fade-up">
+    <div className="container mx-auto px-4 py-6 animate-fade-up" translate='yes'>
       <div className="japanese-card overflow-hidden bg-gradient-to-r from-rice-50 via-sakura-50 to-rice-50 border-l-4 border-sakura-500">
         <div className="p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-start gap-4">

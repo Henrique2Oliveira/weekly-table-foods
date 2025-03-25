@@ -275,7 +275,7 @@ useEffect(() => {
                           {(meal?.name && !isLoading && !isFetching) &&
                             <Link className="group p-1.5  text-gray-500 sm:text-sakura-600 sm:text-[0.65rem] text-[0.6rem]" target="_blank" href={`https://www.youtube.com/results?search_query=How+to+make+${meal.name}`}
                               onClick={() => track("Click on How to Make Button")}>
-                              <Youtube className="inline group-hover:text-sakura-600" size={25} /><span className="sm:sr-only">How to make</span>?
+                              <Youtube className="inline group-hover:text-sakura-600" size={24} /><span className="sm:sr-only"> How to make</span>?
                             </Link>}
                         </div>
                       </motion.div>

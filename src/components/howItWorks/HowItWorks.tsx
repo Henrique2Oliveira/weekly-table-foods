@@ -22,9 +22,9 @@ const steps = [
 const HowItWorks: React.FC = () => {
 
   return (
-    <div className="container mx-auto px-4 py-8 pb-16 animate-fade-up">
+    <div className="container mx-auto px-4 py-8 pb-16 animate-fade-up" translate='yes'>
       <div className="text-center mb-12">
-        <p className="text-sm uppercase tracking-wider text-cyan-600 mb-2">Simple Steps</p>
+        <p className="text-sm uppercase tracking-wider text-sakura-600 mb-2">Simple Steps</p>
         <h2 className="text-3xl font-medium mb-4">How It Works</h2>
         <p className="text-muted-foreground max-w-2xl mx-auto">
           Follow these simple steps to start your journey towards a healthier lifestyle

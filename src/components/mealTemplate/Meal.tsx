@@ -79,7 +79,7 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
 
   return (
     <div
-      className="relative m-2 sm:m-0 w-34 h-41 sm:h-40 sm:w-40 rounded-3xl border-1 border-[#F5EFE9] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
+      className="relative m-2 sm:m-0 w-34 h-32 sm:h-40 sm:w-40 rounded-3xl border-1 border-[#F5EFE9] bg-white z-2 flex flex-col items-start p-2 pb-4 pl-3 
         hover:drop-shadow-xl shadow-2xs
         duration-200 text-left"
     >
@@ -90,8 +90,8 @@ const Meal = ({ meal }: { meal: FoodCardProps }) => {
         </div>
         {/* {getOriginTag(meal.origin)} */}
       </div>
-      <p className="font-normal text-[0.8rem]">{meal.name}</p>
-      <p className="text-[#696969] max-w-fit h-fit mb-1 overflow-hidden text-ellipsis text-[0.62rem] sm:text-[0.67rem] line-clamp-3">
+      <p className="font-normal text-[0.6rem] sm:text-[0.8rem]">{meal.name}</p>
+      <p className="text-[#696969] max-w-fit h-fit mb-1 overflow-hidden text-ellipsis text-[0.58rem] sm:text-[0.67rem] line-clamp-3">
         {meal.description}
       </p>
 

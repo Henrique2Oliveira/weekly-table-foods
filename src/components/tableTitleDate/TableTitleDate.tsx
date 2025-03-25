@@ -1,34 +1,30 @@
-import React from 'react'
+import React from 'react';
 
 const TableTitleDate = () => {
-  const formatDate = (date: Date) => {
-    const options: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric' };
-    return date.toLocaleDateString('en-US', options);
+  // Use a function to get a fresh date on every render
+  const getNext7Days = (): string[] => {
+    const formatDate = (date: Date) => {
+      const options: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric' };
+      return date.toLocaleDateString('en-US', options);
+    };
+
+    return Array.from({ length: 7 }, (_, i) => {
+      const day = new Date();
+      day.setDate(day.getDate() + i + 1);
+      return formatDate(day);
+    });
   };
 
-  // Function to get the 7 days starting from today
-  const getNext7Days = () => {
-    const days = [];
-    const today = new Date();
-    for (let i = 0; i < 7; i++) {
-      const day = new Date(today);
-      day.setDate(today.getDate() + i + 1);
-      days.push(formatDate(day));
-    }
-    return days;
-  };
-
-  // Get the 7 days
   const dataOfThePlanner = getNext7Days();
 
-
   return (
-    <div className="flex flex-row justify-between mx-5" translate='yes'>
-      <p className=" text-1xl sm:text-2xl">My Meal Plan</p>
-      <data className="text-[12px] sm:text-[1rem] rounded-4xl bg-[#F5EFE9] text-[#6b562b] py-2 px-4">{dataOfThePlanner[0]} - {dataOfThePlanner[6]}</data>
+    <div className="flex flex-row justify-between mx-5" translate="yes">
+      <p className="text-1xl sm:text-2xl">My Meal Plan</p>
+      <data className="text-[12px] sm:text-[1rem] rounded-4xl bg-[#F5EFE9] text-[#6b562b] py-2 px-4">
+        {dataOfThePlanner[0]} - {dataOfThePlanner[6]}
+      </data>
     </div>
+  );
+};
 
-  )
-}
-
-export default TableTitleDate
+export default TableTitleDate;

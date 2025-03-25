@@ -8,6 +8,7 @@ import HowItWorks from "@/components/howItWorks/HowItWorks";
 import ProblemCTA from "@/components/problemCTA/ProblemCTA";
 import Table from "@/components/table/Table";
 import TableTitleDate from "@/components/tableTitleDate/TableTitleDate";
+import ThemeToggle from "@/components/themeToggleDark/ThemeToggle";
 
 
 export default function Home() {
@@ -16,11 +17,12 @@ export default function Home() {
       <Container>
         <Hero />
         <TableTitleDate />
+        <ThemeToggle />
         <Table />
-        <ProblemCTA/>
         <BMICalculator />
-        <HowItWorks/>
-        <BenefitsGrid/>
+        <ProblemCTA />
+        <HowItWorks />
+        <BenefitsGrid />
         <FeedbackForm />
         <HeroSection />
       </Container>

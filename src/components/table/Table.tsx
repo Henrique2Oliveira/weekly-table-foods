@@ -196,19 +196,19 @@ const Table = () => {
   // }, 0);
 
 
-useEffect(() => {
-  loadSavedPlan();
+  useEffect(() => {
+    loadSavedPlan();
 
-  // ✅ Load grocery list from localStorage
-  const savedGroceryList = localStorage.getItem("groceryList");
-  console.log(savedGroceryList);
-  
-  if (savedGroceryList) {
-    setGroceryItems(JSON.parse(savedGroceryList));
-  }
+    // ✅ Load grocery list from localStorage
+    const savedGroceryList = localStorage.getItem("groceryList");
+    console.log(savedGroceryList);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-}, []);
+    if (savedGroceryList) {
+      setGroceryItems(JSON.parse(savedGroceryList));
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
 
   return (
@@ -217,12 +217,12 @@ useEffect(() => {
       <div className="max-w-[100vw] mx-auto overflow-x-auto">
         <table className="mx-auto my-5 max-w-1 p-145">
           <thead>
-            <tr className="bg-[#F3F8F3]">
+            <tr className="bg-[#F3F8F3] dark:bg-[#464646]">
               <th className="text-left rounded-tl-2xl"> </th>
               {daysOfTheWeek.map((day, index) => (
                 <th
                   key={index}
-                  className="p-4 font-light text-center text-[#273D2C] hover:bg-[#e0f2e0] transition-colors cursor-pointer "
+                  className="p-4 font-light text-center text-[#273D2C] hover:bg-[#e0f2e0] dark:text-[#ededed] dark:hover:bg-[#282828] transition-colors cursor-pointer "
                   onClick={() => handleColumnUpdate(index)}
                 >
                   {day}
@@ -232,8 +232,8 @@ useEffect(() => {
           </thead>
           <tbody>
             {["breakfast", "lunch", "dinner"].map((mealType, rowIndex) => (
-              <tr key={rowIndex} className="bg-white ">
-                <td className="sm:bg-[#F9F8F6] bg-[#ffffff] border-b-1 p-0 sm:p-4 border-[#F5EFE9] font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] sm:whitespace-nowrap sm:rotate-0 -rotate-90"
+              <tr key={rowIndex} className="bg-white dark:sm:bg-[#333333] dark:bg-[#363636]">
+                <td className="sm:bg-[#F9F8F6] dark:sm:bg-[#333333] bg-[#ffffff] dark:bg-[#363636] border-b-1 p-0 sm:p-4 border-[#F5EFE9]  font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] dark:hover:bg-[#2d2e2d]  sm:whitespace-nowrap sm:rotate-0 -rotate-90"
                   onClick={() => handleRowUpdate(mealType as "breakfast" | "lunch" | "dinner")}>
 
                   {mealType.charAt(0).toUpperCase() + mealType.slice(1)}
@@ -246,7 +246,7 @@ useEffect(() => {
                   return (
                     <td
                       key={colIndex}
-                      className="relative border-b-1 p-1 sm:p-1.5 text-center border-[#F5EFE9] bg-[#FEFDFC] hover:bg-[#f6f5f4] cursor-pointer transition-colors"
+                      className="relative border-b-1 p-1 sm:p-1.5 text-center border-[#F5EFE9] bg-[#FEFDFC] hover:bg-[#f6f5f4] dark:bg-[#393939] cursor-pointer transition-colors"
                     >
                       <motion.div
                         className="group"
@@ -287,7 +287,7 @@ useEffect(() => {
 
             {/* Total Calories Row */}
             <tr className="font-medium">
-              <td className="sm:bg-[#F9F8F6] bg-[#ffffff] p-0 sm:p-4 text-center">Total Calories</td>
+              <td className="sm:bg-[#F9F8F6] h-25 bg-white dark:bg-[#2e2e2e] p-0 sm:p-4 text-center">Total Calories</td>
               {weeklyMealPlan.map((dayPlan, colIndex) => {
                 const totalCalories =
                   (dayPlan.breakfast?.calories || 0) +
@@ -295,7 +295,7 @@ useEffect(() => {
                   (dayPlan.dinner?.calories || 0);
 
                 return (
-                  <td key={colIndex} className="p-4 text-center text-[#8a8a8a] bg-[#FEFDFC]">
+                  <td key={colIndex} className="p-4 text-center text-[#8a8a8a] bg-[#FEFDFC] dark:bg-[#2e2e2e]">
                     {!isFetching && totalCalories > 0 ? `${totalCalories} cal` : "Loading..."}
                     <br />
                     <p className="text-[0.7rem]">{sliderValue - totalCalories > 0 ? "+" + (sliderValue - totalCalories) + " cal for snacks" : ""}</p>
@@ -348,8 +348,8 @@ useEffect(() => {
             <Flame color="#f2cf68" fill="#f2cf68" size={40} />
 
           </div>
-          <p className="text-center pr-5 text-gray-500" translate="yes">
-            Daily Calorie Goal: <span className="text-black">{sliderValue}</span>
+          <p className="text-center pr-5 text-gray-600 dark:text-gray-400" translate="yes">
+            Daily Calorie Goal: <span className="text-black dark:text-white">{sliderValue}</span>
           </p>
 
         </div>

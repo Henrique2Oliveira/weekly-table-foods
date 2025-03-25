@@ -2,19 +2,19 @@
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { 
+import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger 
+  DialogTrigger
 } from '@/components/ui/dialog';
 
 const ProblemCTA: React.FC = () => {
   return (
-    <div className="container mx-auto px-4 py-6 animate-fade-up" translate='yes'>
-      <div className="japanese-card overflow-hidden bg-gradient-to-r from-rice-50 via-sakura-50 to-rice-50 border-l-4 border-sakura-500">
+    <div className="container mx-auto px-4 py-6 animate-fade-up dark:text-white" translate='yes'>
+      <div className="overflow-hidden bg-gradient-to-r from-rice-50 dark:from-gray-800 via-sakura-50 dark:via-gray-700 to-rice-50  dark:to-gray-900 border-l-4 border-sakura-500">
         <div className="p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <div className="bg-sakura-100 p-3 rounded-full flex-shrink-0">
@@ -30,7 +30,7 @@ const ProblemCTA: React.FC = () => {
               </p>
             </div>
           </div>
-          
+
           <div className="flex flex-col sm:flex-row gap-3">
             <Dialog>
               <DialogTrigger asChild>
@@ -70,7 +70,7 @@ const ProblemCTA: React.FC = () => {
                 </div>
               </DialogContent>
             </Dialog>
-            
+
             <Button className="bg-sakura-500 hover:bg-sakura-600">
               Start Planning Now
             </Button>

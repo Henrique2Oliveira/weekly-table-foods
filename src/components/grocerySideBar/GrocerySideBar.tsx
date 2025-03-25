@@ -58,7 +58,7 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
     <div>
       <button className="hover:cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
         <p translate="yes">
-          <NotepadText className="inline" color="black" size={30} /> Grocery List
+          <NotepadText className="inline dark:text-white text-black" size={30} /> Grocery List
         </p>
       </button>
 
@@ -66,7 +66,7 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
         initial={{ x: "100%" }}
         animate={{ x: isOpen ? 0 : "100%" }}
         transition={{ duration: 0.3 }}
-        className="fixed overflow-y-auto top-0 right-0 w-70 sm:w-90 h-full bg-white shadow-xl p-5 z-50"
+        className="fixed overflow-y-auto top-0 right-0 w-70 sm:w-90 h-full bg-white dark:bg-[#383a44] shadow-xl p-5 z-50"
       >
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-semibold">🛒 Grocery List </h2>

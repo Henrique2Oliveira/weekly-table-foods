@@ -39,7 +39,7 @@ const HeroSection = () => {
   return (
     <div className="py-10 pb-30 my-20 mx-5 sm:mx-0 justify-items-center text-center" translate='yes'>
       <h3 className="sm:text-6xl text-4xl text-gray-800 line ">
-        <span className='sm:text-7xl text-5xl'>Made for:</span>{' '}
+        <span className='sm:text-7xl text-5xl dark:text-white'>Made for:</span>{' '}
         <br />
         <motion.div
           key={currentPhrase} // To trigger animation on every phrase change

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChefHat } from 'lucide-react';
 import Link from "next/link";
+import ThemeToggle from '../themeToggleDark/ThemeToggle';
 
 const Navbar = () => {
   return (
@@ -17,6 +18,7 @@ const Navbar = () => {
           <h2 className='text-gray-600 dark:text-gray-400'>Global flavors, simple meal planning</h2>
         </div>
       </Link>
+      <ThemeToggle />
     </header>
   );
 }

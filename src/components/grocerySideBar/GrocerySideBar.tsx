@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { NotepadText, X, Printer } from "lucide-react";
+import { NotepadText, X, Printer, ShoppingBasket } from "lucide-react";
 
 interface IIngredient {
   name: string;
@@ -55,7 +55,7 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
   };
 
   return (
-    <div>
+    <div aria-label="Grocery List">
       <button className="hover:cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
         <p translate="yes">
           <NotepadText className="inline dark:text-white text-black" size={30} /> Grocery List
@@ -68,8 +68,8 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
         transition={{ duration: 0.3 }}
         className="fixed overflow-y-auto top-0 right-0 w-70 sm:w-90 h-full bg-white dark:bg-[#383a44] shadow-xl p-5 z-50"
       >
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-semibold">🛒 Grocery List </h2>
+        <div className="flex  justify-between items-center mb-4">
+          <h2 className="text-lg font-semibold "> <ShoppingBasket className="inline-block"/> Grocery List </h2>
           <button
             onClick={handlePrint}
             className="m-4 bg-blue-500 text-white py-1 px-2 rounded flex items-center"

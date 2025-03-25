@@ -36,7 +36,7 @@ const HowItWorks: React.FC = () => {
           {steps.map((step, index) => (
             <div key={step.title} className="relative">
               <div className="p-4 flex flex-col items-center text-center h-full">
-                <div className="mb-4 p-4 rounded-full bg-rice-50">
+                <div className="mb-4 p-4 rounded-full bg-rice-50 dark:bg-[#1c221f]">
                   {step.icon}
                 </div>
                 <h3 className="text-xl font-medium mb-3">{step.title}</h3>

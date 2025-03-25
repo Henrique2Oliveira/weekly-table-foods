@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-300 py-10 px-6 transition-colors duration-300">
+    <footer className=" text-gray-700  dark:text-gray-300 py-10 px-6 transition-colors duration-300">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
         {/* Left Section - Navigation */}
         <nav className="flex flex-col md:flex-row items-center gap-4 text-sm">

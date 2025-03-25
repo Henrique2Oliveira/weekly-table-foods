@@ -213,7 +213,6 @@ const Table = () => {
 
   return (
     <div>
-
       <div className="max-w-[100vw] mx-auto overflow-x-auto">
         <table className="mx-auto my-5 max-w-1 p-145">
           <thead>
@@ -232,7 +231,7 @@ const Table = () => {
           </thead>
           <tbody>
             {["breakfast", "lunch", "dinner"].map((mealType, rowIndex) => (
-              <tr key={rowIndex} className="bg-white dark:sm:bg-[#333333] dark:bg-[#363636]">
+              <tr key={rowIndex} className="bg-white dark:sm:bg-[#333333] dark:bg-[#363636] ">
                 <td className="sm:bg-[#F9F8F6] dark:sm:bg-[#252525] bg-[#ffffff] dark:bg-[#363636] border-b-1 p-0 sm:p-4 border-[#F5EFE9] dark:border-[#313131] font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] dark:hover:bg-[#2d2e2d]  sm:whitespace-nowrap sm:rotate-0 -rotate-90"
                   onClick={() => handleRowUpdate(mealType as "breakfast" | "lunch" | "dinner")}>
 
@@ -267,7 +266,6 @@ const Table = () => {
                           <div onClick={() => handleMealClick(colIndex, mealType as "breakfast" | "lunch" | "dinner")}>
                             <Meal meal={meal as FoodCardProps || { name: "Loading...", type: "veg", description: "Fresh ingredients are being prepared..." }
                             } />
-
                           </div>
                         )}
 
@@ -287,7 +285,7 @@ const Table = () => {
 
             {/* Total Calories Row */}
             <tr className="font-medium">
-              <td className="sm:bg-[#F9F8F6] h-25 bg-white dark:bg-[#2e2e2e] p-0 sm:p-4 text-center">Total Calories</td>
+              <td className="sm:bg-[#F9F8F6] h-25 bg-white dark:bg-[#363636] dark:sm:bg-[#252525] p-0 sm:p-4 text-center">Total Calories</td>
               {weeklyMealPlan.map((dayPlan, colIndex) => {
                 const totalCalories =
                   (dayPlan.breakfast?.calories || 0) +
@@ -295,7 +293,7 @@ const Table = () => {
                   (dayPlan.dinner?.calories || 0);
 
                 return (
-                  <td key={colIndex} className="p-4 text-center text-[#8a8a8a] bg-[#FEFDFC] dark:bg-[#2e2e2e]">
+                  <td key={colIndex} className="p-4 text-center text-[#8a8a8a] dark:text-white bg-[#FEFDFC] dark:bg-[#2e2e2e]">
                     {!isFetching && totalCalories > 0 ? `${totalCalories} cal` : "Loading..."}
                     <br />
                     <p className="text-[0.7rem]">{sliderValue - totalCalories > 0 ? "+" + (sliderValue - totalCalories) + " cal for snacks" : ""}</p>
@@ -339,6 +337,7 @@ const Table = () => {
             <Flame color="#f2cf68" fill="#f2cf68" size={19} />
             <Slider
               className="w-50 mx-4"
+              aria-label="Calories Slider Range"
               defaultValue={[2000]}
               max={2900}
               min={1000}

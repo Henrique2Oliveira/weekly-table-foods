@@ -47,7 +47,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, scale: 1, rotateY: 0 }}
           exit={{ opacity: 0, scale: 0.7 }}
           transition={{ duration: 0.5 }}
-          className='text-sakura-600'
+          className='text-cyan-600'
         >
           {currentPhrase}
         </motion.div>

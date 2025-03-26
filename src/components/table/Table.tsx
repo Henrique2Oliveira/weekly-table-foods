@@ -186,16 +186,6 @@ const Table = () => {
     updateGroceryList();
   };
 
-
-  // Calculate the total budget (sum of all meal prices)
-  // const totalBudget = weeklyMealPlan.reduce((total, dayPlan) => {
-  //   const breakfastPrice = dayPlan.breakfast?.price || 0;
-  //   const lunchPrice = dayPlan.lunch?.price || 0;
-  //   const dinnerPrice = dayPlan.dinner?.price || 0;
-  //   return total + breakfastPrice + lunchPrice + dinnerPrice;
-  // }, 0);
-
-
   useEffect(() => {
     loadSavedPlan();
 
@@ -355,15 +345,6 @@ const Table = () => {
 
         <Sidebar groceryList={groceryItems} />
       </div>
-
-
-      {/* Budget Display */}
-      {/* <div className="flex justify-center mt-5">
-        <div className="text-lg ">
-          <p>Total Budget: ${totalBudget.toFixed(2)}</p>
-        </div>
-      </div>
-        */}
 
 
     </div >

@@ -213,15 +213,15 @@ const Table = () => {
 
   return (
     <div>
-      <div className="max-w-[100vw] mx-auto overflow-x-auto">
+      <div className="max-w-[90vw] mx-auto overflow-x-auto">
         <table className="mx-auto my-5 max-w-1 p-145">
           <thead>
             <tr className="bg-[#F3F8F3] dark:bg-[#212121]">
-              <th className="text-left rounded-tl-2xl"> </th>
+              <th className="text-left rounded-tl-3xl"> </th>
               {daysOfTheWeek.map((day, index) => (
                 <th
                   key={index}
-                  className="p-4 font-light text-center text-[#273D2C]  hover:bg-[#e0f2e0] dark:text-[#ededed] dark:hover:bg-[#282828] transition-colors cursor-pointer "
+                  className="p-4 font-light text-center text-[#273D2C]  hover:bg-[#e0f2e0] dark:text-[#ededed] dark:hover:bg-[#282828] transition-colors cursor-pointer last:rounded-tr-3xl "
                   onClick={() => handleColumnUpdate(index)}
                 >
                   {day}
@@ -285,7 +285,7 @@ const Table = () => {
 
             {/* Total Calories Row */}
             <tr className="font-medium">
-              <td className="sm:bg-[#F9F8F6] h-25 bg-white dark:bg-[#363636] dark:sm:bg-[#252525] p-0 sm:p-4 text-center">Total Calories</td>
+              <td className="sm:bg-[#F9F8F6] h-25 bg-white dark:bg-[#363636] dark:sm:bg-[#252525] p-0 sm:p-4 text-center rounded-bl-3xl">Total Calories</td>
               {weeklyMealPlan.map((dayPlan, colIndex) => {
                 const totalCalories =
                   (dayPlan.breakfast?.calories || 0) +
@@ -293,7 +293,7 @@ const Table = () => {
                   (dayPlan.dinner?.calories || 0);
 
                 return (
-                  <td key={colIndex} className="p-4 text-center text-[#8a8a8a] dark:text-white bg-[#FEFDFC] dark:bg-[#2e2e2e]">
+                  <td key={colIndex} className="p-4 text-center text-[#8a8a8a] dark:text-white bg-[#FEFDFC] dark:bg-[#2e2e2e] last:rounded-br-3xl">
                     {!isFetching && totalCalories > 0 ? `${totalCalories} cal` : "Loading..."}
                     <br />
                     <p className="text-[0.7rem]">{sliderValue - totalCalories > 0 ? "+" + (sliderValue - totalCalories) + " cal for snacks" : ""}</p>

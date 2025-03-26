@@ -17,9 +17,9 @@ export default function Home() {
         <TableTitleDate />
         <Table />
         <BMICalculator />
-        <ProblemCTA />
         <HowItWorks />
         <BenefitsGrid />
+        <ProblemCTA />
         <FeedbackForm />
         <HeroSection />
       </Container>

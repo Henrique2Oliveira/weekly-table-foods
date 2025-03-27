@@ -138,7 +138,7 @@
 } */
 
 :root {
-  --font-jua:  sans-serif;
+  --font-jua: sans-serif;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -218,3 +218,10 @@
     unicode-bidi: plaintext;
   }
 }
+/* .japanese-card {
+  @apply rounded-2xl bg-white/80 backdrop-blur-sm shadow-sm border border-rice-100 transition-all duration-300;
+}
+
+.japanese-card:hover {
+  @apply shadow-md border-rice-200 transform scale-[1.01];
+} */

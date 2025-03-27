@@ -79,8 +79,8 @@ const getTypeColor = (type: FoodType) => {
 
   return (
     <div
-      className="relative m-0  mx-1 w-34 h-32 sm:h-41 sm:w-40 rounded-3xl border-1 border-[#F5EFE9] dark:border-[#363636] bg-white dark:bg-[#2e2e2e] z-2 flex flex-col items-start p-2 pb-4 pl-3 
-        hover:drop-shadow-xl shadow-2xs
+      className="relative sm:mx-0 mx-2  w-34 h-35 sm:h-41 sm:w-40 rounded-3xl border-1 border-[#F5EFE9] dark:border-[#363636] bg-white dark:bg-[#2e2e2e] z-2 flex flex-col items-start p-2 pb-4 pl-3 
+        hover:drop-shadow-xl shadow-2xs hover:cursor-pointer
         duration-200 text-left"
     >
       <div className="inline-flex gap-1 items-center">

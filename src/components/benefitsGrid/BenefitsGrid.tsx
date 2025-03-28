@@ -1,5 +1,5 @@
 import React from 'react';
-import { DollarSign, BrainCircuit, Leaf, CalendarCheck, HeartHandshake, Clock } from 'lucide-react';
+import { DollarSign, BrainCircuit, Leaf, CalendarCheck, Book, HeartHandshake, Clock, ShieldCheck } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 
 const benefits = [
@@ -27,12 +27,12 @@ const benefits = [
     description: "Eliminate daily \"what's for dinner?\" stress with pre-planning",
     bgClass: "from-pink-500 to-rose-600"
   },
-  // {
-  //   icon: <Book className="h-10 w-10 text-white" />,
-  //   title: "Know What You Eat",
-  //   description: "Track ingredients and nutrients for more mindful consumption",
-  //   bgClass: "from-cyan-500 to-sky-400"
-  // },
+  {
+    icon: <Book className="h-10 w-10 text-white" />,
+    title: "Know What You Eat",
+    description: "Track ingredients and nutrients for more mindful consumption",
+    bgClass: "from-cyan-500 to-sky-400"
+  },
   {
     icon: <HeartHandshake className="h-10 w-10 text-white" />,
     title: "Family Bonding",
@@ -45,12 +45,12 @@ const benefits = [
     description: "Shop once weekly instead of multiple small trips to the store",
     bgClass: "from-fuchsia-500 to-violet-600"
   },
-  // {
-  //   icon: <ShieldCheck className="h-10 w-10 text-white" />,
-  //   title: "Nutrition Control",
-  //   description: "Balance your meals for optimal health and energy levels",
-  //   bgClass: "from-purple-500 to-orange-600"
-  // }
+  {
+    icon: <ShieldCheck className="h-10 w-10 text-white" />,
+    title: "Nutrition Control",
+    description: "Balance your meals for optimal health and energy levels",
+    bgClass: "from-purple-500 to-orange-600"
+  }
 ];
 
 const BenefitsGrid: React.FC = () => {

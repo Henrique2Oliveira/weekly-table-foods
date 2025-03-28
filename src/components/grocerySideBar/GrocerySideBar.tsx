@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { motion } from "framer-motion";
-import { NotepadText, X, Printer, ShoppingBasket } from "lucide-react";
+import React, { useRef } from "react";
+import { Printer, ShoppingBasket, NotepadText } from "lucide-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "../ui/checkbox";
 
 interface IIngredient {
   name: string;
@@ -15,7 +17,6 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
-  const [isOpen, setIsOpen] = useState(false);
   const printRef = useRef<HTMLDivElement>(null);
 
   const handlePrint = () => {
@@ -55,49 +56,41 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
   };
 
   return (
-    <div aria-label="Grocery List">
-      <button className="hover:cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
-        <p translate="yes">
-          <NotepadText className="inline dark:text-white text-black" size={30} /> Grocery List
-        </p>
-      </button>
-
-      <motion.div
-        initial={{ x: "100%" }}
-        animate={{ x: isOpen ? 0 : "100%" }}
-        transition={{ duration: 0.3 }}
-        className="fixed overflow-y-auto top-0 right-0 w-70 sm:w-90 h-full bg-white dark:bg-[#383a44] shadow-xl p-5 z-50"
-      >
-        <div className="flex  justify-between items-center mb-4">
-          <h2 className="text-lg font-semibold "> <ShoppingBasket className="inline-block"/> Grocery List </h2>
-          <button
-            onClick={handlePrint}
-            className="m-4 bg-blue-500 text-white py-1 px-2 rounded flex items-center"
-          >
-            <Printer className="mr-2" size={20} /> Print 
-          </button>
-          <button onClick={() => setIsOpen(false)}>
-            <X size={24} />
-          </button>
+    <Sheet>
+      <SheetTrigger asChild>
+        <div className="inline hover:cursor-pointer rounded-full h-10">
+          <NotepadText size={30} className="inline mr-2 " />
+          Grocery List
         </div>
+      </SheetTrigger>
+
+      <SheetContent side="right" className="overflow-y-auto   bg-white dark:bg-[#242424] shadow-xl p-5">
+        <SheetHeader >
+          <SheetTitle className="text-2xl ">
+          <ShoppingBasket size={30} className="inline-block mr-2" />Grocery List</SheetTitle>
+          {groceryList.length > 0 && (
+            <Button onClick={handlePrint} className="mt-4 flex items-center gap-2 bg-blue-500">
+              <Printer size={20} />
+              Print
+            </Button>
+          )}
+        </SheetHeader>
 
         {groceryList.length === 0 ? (
           <p className="text-gray-500">No items in the list</p>
         ) : (
-          <div ref={printRef}>
-            <ul>
+          <div ref={printRef} className="mt-0 pb-45">
+            <ul className="space-y-2 scroll-auto">
               {groceryList.map((item, index) => (
-                <li key={index} className="border-b py-2 flex items-center">
-                  {/* <input type="checkbox" className="mr-2" /> */}
-                  {Math.ceil(item.quantity)} {item.unit} of {item.name}
+                <li key={index} className="border-b py-1 flex items-center">
+                  <Checkbox className="mr-2 w-6 h-6"/> {Math.ceil(item.quantity)} {item.unit} of {item.name}
                 </li>
               ))}
             </ul>
-
           </div>
         )}
-      </motion.div>
-    </div>
+      </SheetContent>
+    </Sheet>
   );
 };
 

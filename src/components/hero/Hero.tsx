@@ -3,7 +3,7 @@ import React from 'react';
 
 const Hero = () => {
   return (
-    <div>
+    <div className='flex row'>
       <section className="flex flex-col align-middle text-left gap-4 pb-25 pt-5 px-5 mt-8" translate="yes">
         {/* Problem Statement - Concise */}
         <p className="text-cyan-600 font-light text-[1.2rem] sm:text-[1.4rem] md:text-[1.6rem]">
@@ -45,6 +45,7 @@ const Hero = () => {
           <span className="text-cyan-600 ml-2">Start yours today!</span>
         </p>
       </section>
+
     </div>
   );
 };

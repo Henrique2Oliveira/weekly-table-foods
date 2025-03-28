@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react"; // Lucide icons for the button
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<string | null>(null);
+  const [theme, setTheme] = useState<string | null>("null");
 
   useEffect(() => {
     // Check stored theme or default to system preference
@@ -13,9 +13,10 @@ export default function ThemeToggle() {
       setTheme(storedTheme);
       document.documentElement.classList.toggle("dark", storedTheme === "dark");
     } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      setTheme(prefersDark ? "dark" : "light");
-      document.documentElement.classList.toggle("dark", prefersDark);
+      // Default to light theme
+      setTheme("light");
+      localStorage.setItem("theme", "light");
+      document.documentElement.classList.remove("dark"); // Ensure light mode for new users
     }
   }, []);
 

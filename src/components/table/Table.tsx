@@ -221,7 +221,6 @@ const Table = () => {
 
     // ✅ Load grocery list from localStorage
     const savedGroceryList = localStorage.getItem("groceryList");
-    console.log(savedGroceryList);
 
     if (savedGroceryList) {
       setGroceryItems(JSON.parse(savedGroceryList));

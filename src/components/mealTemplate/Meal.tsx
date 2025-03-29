@@ -1,7 +1,7 @@
 import React from "react";
 import { Carrot, Cherry, Fish, Utensils, Flame } from 'lucide-react';
 import { FoodCardProps, FoodType } from '@/lib/utils/types';
-// import { CuisineOrigin } from "@/lib/utils/types"; adicionar no futuro quando precisar dos icones dos paises e nomes (o mesmo do que o de cima)
+import { CuisineOrigin } from "@/lib/utils/types"; //adicionar no futuro quando precisar dos icones dos paises e nomes (o mesmo do que o de cima)
 
 const Meal = ({ meal }: { meal: FoodCardProps }) => {
 
@@ -35,47 +35,47 @@ const getTypeColor = (type: FoodType) => {
   }
 };
 
-  // const getOriginTag = (origin?: CuisineOrigin) => {
-  //   if (!origin || origin === 'other') return null;
+  const getOriginTag = (origin?: CuisineOrigin) => {
+    if (!origin || origin === 'other') return null;
 
-  //   const originColors: Record<CuisineOrigin, string> = {
-  //     korean: 'bg-blue-50 text-blue-500',
-  //     japanese: 'bg-red-50 text-red-500',
-  //     indian: 'bg-orange-50 text-orange-500',
-  //     italian: 'bg-green-50 text-green-500',
-  //     mexican: 'bg-yellow-50 text-yellow-500',
-  //     chinese: 'bg-purple-50 text-purple-500',
-  //     thai: 'bg-pink-50 text-pink-500',
-  //     mediterranean: 'bg-teal-50 text-teal-500',
-  //     american: 'bg-slate-50 text-slate-500',
-  //     spanish: 'bg-yellow-100 text-yellow-700', // New color for Spanish
-  //     greek: 'bg-blue-100 text-blue-700', // New color for Greek
-  //     portuguese: 'bg-red-100 text-red-700', // New color for Portuguese
-  //     other: '',
-  //   };
+    const originColors: Record<CuisineOrigin, string> = {
+      korean: 'bg-blue-50 text-blue-500',
+      japanese: 'bg-red-50 text-red-500',
+      indian: 'bg-orange-50 text-orange-500',
+      italian: 'bg-green-50 text-green-500',
+      mexican: 'bg-yellow-50 text-yellow-500',
+      chinese: 'bg-purple-50 text-purple-500',
+      thai: 'bg-pink-50 text-pink-500',
+      mediterranean: 'bg-teal-50 text-teal-500',
+      american: 'bg-slate-50 text-slate-500',
+      spanish: 'bg-yellow-100 text-yellow-700', // New color for Spanish
+      greek: 'bg-blue-100 text-blue-700', // New color for Greek
+      portuguese: 'bg-red-100 text-red-700', // New color for Portuguese
+      other: '',
+    };
 
-  //   const originLabels: Record<CuisineOrigin, string> = {
-  //     korean: 'KR',
-  //     japanese: 'JP',
-  //     indian: 'IN',
-  //     italian: 'IT',
-  //     mexican: 'MX',
-  //     chinese: 'CN',
-  //     thai: 'TH',
-  //     mediterranean: 'MED',
-  //     american: 'US',
-  //     spanish: 'ES', // New label for Spanish
-  //     greek: 'GR', // New label for Greek
-  //     portuguese: 'PT', // New label for Portuguese
-  //     other: '',
-  //   };
+    const originLabels: Record<CuisineOrigin, string> = {
+      korean: 'KR',
+      japanese: 'JP',
+      indian: 'IN',
+      italian: 'IT',
+      mexican: 'MX',
+      chinese: 'CN',
+      thai: 'TH',
+      mediterranean: 'MED',
+      american: 'US',
+      spanish: 'ES', // New label for Spanish
+      greek: 'GR', // New label for Greek
+      portuguese: 'PT', // New label for Portuguese
+      other: '',
+    };
 
-  //   return (
-  //     <span className={`${originColors[origin]} ml-1 px-2 py-1 rounded-full text-xs`}>
-  //       {originLabels[origin]}
-  //     </span>
-  //   );
-  // };
+    return (
+      <span className={`${originColors[origin]} ml-1 px-2 py-1 rounded-full text-xs`}>
+        {originLabels[origin]}
+      </span>
+    );
+  };
 
   return (
     <div
@@ -88,7 +88,7 @@ const getTypeColor = (type: FoodType) => {
           {getIcon(meal.type)}
           {meal.type}
         </div>
-        {/* {getOriginTag(meal.origin)} */}
+        {getOriginTag(meal.origin)}
       </div>
       <p className="font-normal text-[0.6rem] sm:text-[0.8rem] dark:text-[#e6e6e6]">{meal.name}</p>
       <p className="text-[#505050] dark:text-[#a2a2a2] max-w-fit h-fit mb-1 overflow-hidden text-ellipsis text-[0.58rem] sm:text-[0.67rem] line-clamp-3">

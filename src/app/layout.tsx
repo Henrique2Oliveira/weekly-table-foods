@@ -9,6 +9,7 @@ import { Analytics } from "@vercel/analytics/react"
 import CookieBanner from "@/components/cookieBanner/CookieBanner";
 import ConsentScripts from "@/components/consentScripts/ConsentScripts";
 import Script from "next/script";
+import Head from 'next/head';
 
 // const jua = Jua({
 //   variable: "--font-jua",
@@ -68,6 +69,9 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="notranslate" translate="no">
+      <Head>
+        <meta name="p:domain_verify" content="44458c78f9096e6ce36dba4ef461e283" />
+      </Head>
       <body className={`${playpen_sans.className} antialiased max-w-8xl`}>
         <Navbar />
         {children}

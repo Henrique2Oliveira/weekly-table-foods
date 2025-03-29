@@ -31,7 +31,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggleTheme}
       aria-label="dark-theme-button"
-      className="p-2 rounded-lg transition-all bg-gray-200 dark:bg-gray-800 max-h-12 "
+      className="p-2 rounded-lg transition-all bg-gray-200 dark:bg-gray-800 max-h-12 hover:cursor-pointer"
     >
       {theme === "dark" ? <Sun className="w-6 h-6" /> : <Moon className="w-6 h-6" />}
     </button>

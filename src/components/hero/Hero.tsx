@@ -1,4 +1,4 @@
-import { ArrowBigRightDash, CalendarCheck, Flame, Globe2, Utensils } from 'lucide-react';
+import {CalendarCheck, Globe2, Utensils } from 'lucide-react';
 import React from 'react';
 
 const Hero = () => {
@@ -38,14 +38,11 @@ const Hero = () => {
             <span>Global flavors at your fingertips</span>
           </div>
         </div>
-
-        {/* CTA - Social Proof & Action */}
         <p className="text-black dark:text-white text-[1.1rem] sm:text-[1.3rem] mt-5 ml-1 font-medium">
-          🥗 Fresh Week,<br/>
-          🔥 Fresh Start,<br/>
-          👊 New <span className='text-cyan-600'>You!</span>
+          🥗 Fresh Week,
+          🔥 Fresh Start,
+          👊 New <span className='text-[1.3rem] sm:text-[1.5rem]'>You!</span>
         </p>
-
 
       </section>
 

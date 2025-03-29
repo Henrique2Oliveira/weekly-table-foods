@@ -21,7 +21,9 @@ interface GroceryItem {
   name: string;
   quantity: number;
   unit: string;
+  section: string;
 }
+
 const getTypeIcon = (type: string) => {
   switch (type) {
     case 'veg':
@@ -93,31 +95,33 @@ const Table = () => {
   };
 
   const updateGroceryList = () => {
-    const ingredientCount: { [key: string]: { quantity: number; unit: string } } = {};
+  const ingredientCount: { [key: string]: { quantity: number; unit: string; section: string } } = {};
 
-    weeklyMealPlan.forEach((dayPlan) => {
-      ["breakfast", "lunch", "dinner"].forEach((mealType) => {
-        const meal = dayPlan[mealType as keyof typeof dayPlan];
+  weeklyMealPlan.forEach((dayPlan) => {
+    ["breakfast", "lunch", "dinner"].forEach((mealType) => {
+      const meal = dayPlan[mealType as keyof typeof dayPlan];
 
-        meal?.ingredients?.forEach((ingredient) => {
-          const { name, quantity, unit } = ingredient;
-          if (ingredientCount[name]) {
-            ingredientCount[name].quantity += quantity;
-          } else {
-            ingredientCount[name] = { quantity, unit };
-          }
-        });
+      meal?.ingredients?.forEach((ingredient) => {
+        const { name, quantity, unit, section } = ingredient;  // Make sure 'section' exists in the ingredient
+        if (ingredientCount[name]) {
+          ingredientCount[name].quantity += quantity;
+        } else {
+          ingredientCount[name] = { quantity, unit, section: section || 'Uncategorized' }; // Set a default section if none exists
+        }
       });
     });
+  });
 
-    const groceryList = Object.entries(ingredientCount).map(([name, { quantity, unit }]) => ({
-      name,
-      quantity,
-      unit,
-    })).sort((a, b) => a.name.localeCompare(b.name));
+  const groceryList = Object.entries(ingredientCount).map(([name, { quantity, unit, section}]) => ({
+    name,
+    quantity,
+    unit,
+    section,
+  })).sort((a, b) => a.name.localeCompare(b.name));
 
-    setGroceryItems(groceryList);
-  }
+  setGroceryItems(groceryList);
+}
+
 
 
   const handleMealClick = async (dayIndex: number, mealType: "breakfast" | "lunch" | "dinner") => {
@@ -230,7 +234,7 @@ const Table = () => {
     <div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-[550px] max-w-[96vw] max-h-[520px] sm:max-h-[800px] p-0 overflow-hidden bg-[#2a261c] dark:bg-[#2d2c2c] border-0 ">
+        <DialogContent className="sm:max-w-[550px] max-w-[96vw] max-h-[520px] sm:max-h-[800px] p-0 overflow-hidden bg-[#2e2e2e] dark:bg-[#2d2c2c] border-0 ">
           <DialogClose className="absolute right-3 top-3 z-50 rounded-full bg-white/90 dark:bg-black/90 p-1.5 shadow-sm">
             <X className="h-4 w-4" />
           </DialogClose>
@@ -239,7 +243,7 @@ const Table = () => {
               <DialogHeader className="relative">
                 <div className="relative w-full h-[150px] sm:h-[260px]">
                   <Image
-                    src="https://images.unsplash.com/photo-1694458557352-4b8ca744dea7?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    src={selectedMeal?.imgURL || "https://images.unsplash.com/photo-1634141613544-001d33883517?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"}
                     alt={"Picture of " + selectedMeal.name}
                     fill
                     className="object-cover opacity-40 dark:opacity-40"
@@ -248,9 +252,9 @@ const Table = () => {
 
                 <DialogTitle>
                   <div className="absolute inset-0 flex flex-col justify-end p-2 mb-1">
-                    <div className="flex items-center gap-2 mb-2 max-[330px]:mb-0">
+                    <div className="flex items-center gap-2 mb-2 ml-2 max-[330px]:mb-0">
                       <span className="text-white/90 text-[0.8rem] sm:text-[1rem] max-[330]:text-[0.5rem] px-2 py-0.5 bg-black/20 rounded-full flex items-center gap-1">{getTypeIcon(selectedMeal.type)}{selectedMeal.type}</span>
-                      <span className="text-white/90 text-[0.8rem] sm:text-[1rem] max-[330]:text-[0.5rem] px-2 py-0.5 bg-black/20 rounded-full first-letter:capitalize">{selectedMeal.origin != "other" && selectedMeal.origin}  </span>
+                      {selectedMeal.origin != "other" && <span className="text-white/90 text-[0.8rem] sm:text-[1rem] max-[330]:text-[0.5rem] px-2 py-1.5 bg-black/20 rounded-full first-letter:capitalize">{selectedMeal.origin}</span>}
                     </div>
                     <p className="text-[1.3rem] sm:text-[1.8rem] max-[330px]:text-[0.8rem] p-3 font-medium text-white ">{selectedMeal.name}</p>
                     <div>
@@ -264,25 +268,25 @@ const Table = () => {
                           </div>
                           <div className="bg-black/40 rounded-2xl sm:p-2 p-1">
                             <div className="p-0 sm:px-3">
-                              <div className="sm:text-xl text-[0.7rem] font-medium text-blue-500 sm:block inline">{21}g</div>
+                              <div className="sm:text-xl text-[0.7rem] font-medium text-blue-500 sm:block inline">{selectedMeal.macros?.protein || 0}g</div>
                               <div className="sm:text-xs text-[0.6rem] text-white dark:text-white sm:block inline"> protein</div>
                             </div>
                           </div>
                           <div className=" bg-black/40 rounded-2xl  sm:p-2 p-1">
                             <div className="p-0 sm:px-3 ">
-                              <div className="sm:text-xl text-[0.7rem] font-medium text-amber-500 sm:block inline">{11}g</div>
+                              <div className="sm:text-xl text-[0.7rem] font-medium text-amber-500 sm:block inline">{selectedMeal.macros?.carbs || 0}g</div>
                               <div className="sm:text-xs text-[0.6rem] text-white dark:text-white sm:block inline"> carbs</div>
                             </div>
                           </div>
                           <div className="bg-black/40 rounded-2xl sm:p-2 p-1">
                             <div className="p-0 sm:px-3">
-                              <div className="sm:text-xl text-[0.7rem] font-medium text-red-500 sm:block inline">{22}g</div>
+                              <div className="sm:text-xl text-[0.7rem] font-medium text-red-500 sm:block inline">{selectedMeal.macros?.fat || 0}g</div>
                               <div className="sm:text-xs text-[0.6rem] text-white dark:text-white sm:block inline"> fat</div>
                             </div>
                           </div>
                           <div className="bg-black/40 rounded-2xl  sm:p-2 p-1">
                             <div className="p-0 sm:px-3">
-                              <div className="sm:text-xl text-[0.7rem] font-medium text-[#13b359] sm:block inline">{33}g</div>
+                              <div className="sm:text-xl text-[0.7rem] font-medium text-[#13b359] sm:block inline">{selectedMeal.macros?.fiber || 0}g</div>
                               <div className="sm:text-xs text-[0.6rem] text-white dark:text-white sm:block inline"> fiber</div>
                             </div>
                           </div>

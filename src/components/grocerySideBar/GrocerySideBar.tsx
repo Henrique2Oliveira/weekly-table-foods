@@ -1,15 +1,38 @@
-"use client";
-
 import React, { useRef } from "react";
 import { Printer, ShoppingBasket, NotepadText } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "../ui/checkbox";
 
+
+
+// Mapping for category emojis
+const categoryEmojis: { [key: string]: string } = {
+  "Meat & Poultry": "🍗🍖",
+  "Fresh Produce": "🍎🥦",
+  "Pasta & Grains": "🍝🍚",
+  "Dairy & Eggs": "🥛🍳",
+  "Bakery & Pastries": "🍞🍰",
+  "Seafood & Fish": "🐟🦞",
+  "Frozen Foods": "🥶🍦",
+  "Snacks & Treats": "🍪🍫",
+  "Beverages & Juices": "🍹🍾",
+  "Herbs & Spices": "🌿🌶️",
+  "Nuts & Seeds": "🥜🌰",
+  "Condiments & Sauces": "🍯🥫",
+  "Plant-Based & Vegan": "🌱🥑",
+  "Canned & Preserved Foods": "🥫🍯",
+  "Healthy & Organic": "🥗🍏",
+  "International & Specialty": "🌍🍣",
+  "Protein & Supplements": "💪🥩",
+  "Household Essentials": "🧴"
+};
+
 interface IIngredient {
   name: string;
   quantity: number;
   unit: string;
+  section: string;  // Added category field to each ingredient
 }
 
 interface SidebarProps {
@@ -41,7 +64,9 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
             <body>
               <h2>🛒 Grocery List (1 person)</h2>
               <ul>
-                ${groceryList.map(item => `<li><input type='checkbox'> ${Math.ceil(item.quantity)} ${item.unit} of ${item.name}</li>`).join("")}
+                ${groceryList
+                  .map(item => `<li><input type='checkbox'> ${Math.ceil(item.quantity)} ${item.unit} of ${item.name}</li>`)
+                  .join("")}
               </ul>
               <div class='print-btn'>
                 <button onclick='window.print()'>Print Again</button>
@@ -55,6 +80,15 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
     }
   };
 
+  // Group the ingredients by category
+  const groupedIngredients = groceryList.reduce((acc, item) => {
+    if (!acc[item.section]) {
+      acc[item.section] = [];
+    }
+    acc[item.section].push(item);
+    return acc;
+  }, {} as { [key: string]: IIngredient[] });
+
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -64,10 +98,11 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
         </div>
       </SheetTrigger>
 
-      <SheetContent side="right" className="overflow-y-auto   bg-white dark:bg-[#242424] shadow-xl p-5">
-        <SheetHeader >
-          <SheetTitle className="text-2xl ">
-          <ShoppingBasket size={30} className="inline-block mr-2" />Grocery List</SheetTitle>
+      <SheetContent side="right" className="overflow-y-auto bg-white dark:bg-[#242424] shadow-xl p-5">
+        <SheetHeader>
+          <SheetTitle className="text-2xl">
+            <ShoppingBasket size={30} className="inline-block mr-2" /> Grocery List
+          </SheetTitle>
           {groceryList.length > 0 && (
             <Button onClick={handlePrint} className="mt-4 flex items-center gap-2 bg-blue-500">
               <Printer size={20} />
@@ -76,19 +111,20 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
           )}
         </SheetHeader>
 
-        {groceryList.length === 0 ? (
-          <p className="text-gray-500">No items in the list</p>
-        ) : (
-          <div ref={printRef} className="mt-0 pb-45">
-            <ul className="space-y-2 scroll-auto">
-              {groceryList.map((item, index) => (
+        {Object.entries(groupedIngredients).map(([section, items]) => (
+          <div key={section} className="mt-4">
+            <h3 className="text-xl font-semibold mb-2">
+              {section} {categoryEmojis[section] || "🍽️"}
+            </h3>
+            <ul className="space-y-2">
+              {items.map((item, index) => (
                 <li key={index} className="border-b py-1 flex items-center">
-                  <Checkbox className="mr-2 w-6 h-6"/> {Math.ceil(item.quantity)} {item.unit} of {item.name}
+                  <Checkbox className="mr-2 w-6 h-6" /> {Math.ceil(item.quantity)} {item.unit} of {item.name}
                 </li>
               ))}
             </ul>
           </div>
-        )}
+        ))}
       </SheetContent>
     </Sheet>
   );

@@ -9,7 +9,6 @@ import { Analytics } from "@vercel/analytics/react"
 import CookieBanner from "@/components/cookieBanner/CookieBanner";
 import ConsentScripts from "@/components/consentScripts/ConsentScripts";
 import Script from "next/script";
-import Head from 'next/head';
 
 // const jua = Jua({
 //   variable: "--font-jua",
@@ -60,6 +59,9 @@ export const metadata: Metadata = {
       "https://opengraph.b-cdn.net/production/images/66076d7b-8a56-4089-bb35-40efb142f143.jpg?token=q-BbG3TSVFsZlwfzj0C_3Jkwdp4mef9VzNkMuwdOV7A&height=800&width=1200&expires=33278483756",
     ],
   },
+    other: {
+    "p:domain_verify": "44458c78f9096e6ce36dba4ef461e283",
+  },
 };
 
 
@@ -69,9 +71,6 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="notranslate" translate="no">
-      <Head>
-        <meta name="p:domain_verify" content="44458c78f9096e6ce36dba4ef461e283" />
-      </Head>
       <body className={`${playpen_sans.className} antialiased max-w-8xl`}>
         <Navbar />
         {children}

@@ -95,32 +95,32 @@ const Table = () => {
   };
 
   const updateGroceryList = () => {
-  const ingredientCount: { [key: string]: { quantity: number; unit: string; section: string } } = {};
+    const ingredientCount: { [key: string]: { quantity: number; unit: string; section: string } } = {};
 
-  weeklyMealPlan.forEach((dayPlan) => {
-    ["breakfast", "lunch", "dinner"].forEach((mealType) => {
-      const meal = dayPlan[mealType as keyof typeof dayPlan];
+    weeklyMealPlan.forEach((dayPlan) => {
+      ["breakfast", "lunch", "dinner"].forEach((mealType) => {
+        const meal = dayPlan[mealType as keyof typeof dayPlan];
 
-      meal?.ingredients?.forEach((ingredient) => {
-        const { name, quantity, unit, section } = ingredient;  // Make sure 'section' exists in the ingredient
-        if (ingredientCount[name]) {
-          ingredientCount[name].quantity += quantity;
-        } else {
-          ingredientCount[name] = { quantity, unit, section: section || 'Uncategorized' }; // Set a default section if none exists
-        }
+        meal?.ingredients?.forEach((ingredient) => {
+          const { name, quantity, unit, section } = ingredient;  // Make sure 'section' exists in the ingredient
+          if (ingredientCount[name]) {
+            ingredientCount[name].quantity += quantity;
+          } else {
+            ingredientCount[name] = { quantity, unit, section: section || 'Uncategorized' }; // Set a default section if none exists
+          }
+        });
       });
     });
-  });
 
-  const groceryList = Object.entries(ingredientCount).map(([name, { quantity, unit, section}]) => ({
-    name,
-    quantity,
-    unit,
-    section,
-  })).sort((a, b) => a.name.localeCompare(b.name));
+    const groceryList = Object.entries(ingredientCount).map(([name, { quantity, unit, section }]) => ({
+      name,
+      quantity,
+      unit,
+      section,
+    })).sort((a, b) => a.name.localeCompare(b.name));
 
-  setGroceryItems(groceryList);
-}
+    setGroceryItems(groceryList);
+  }
 
 
 
@@ -212,7 +212,7 @@ const Table = () => {
   };
 
   const handleYoutubeClick = (name: string) => {
-    const searchQuery = encodeURIComponent(`How to Make? ${name}`);
+    const searchQuery = encodeURIComponent(`How to make ${name} ?`);
     window.open(`https://www.youtube.com/results?search_query=${searchQuery}`, '_blank');
   };
 
@@ -231,9 +231,8 @@ const Table = () => {
 
   return (
     <div>
-
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-[550px] max-w-[96vw] max-h-[520px] sm:max-h-[800px] p-0 overflow-hidden bg-[#2e2e2e] dark:bg-[#2d2c2c] border-0 ">
+        <DialogContent className="sm:max-w-[550px] max-w-[96vw] max-h-[520px] sm:max-h-[800px] p-0 overflow-hidden bg-[#2e2e2e] dark:bg-[#2d2c2c] border-0" aria-describedby="New Pop-up Meal Card with details">
           <DialogClose className="absolute right-3 top-3 z-50 rounded-full bg-white/90 dark:bg-black/90 p-1.5 shadow-sm">
             <X className="h-4 w-4" />
           </DialogClose>
@@ -243,11 +242,13 @@ const Table = () => {
                 <div className="relative w-full h-[150px] sm:h-[260px]">
                   <Image
                     src={selectedMeal?.imgURL || "https://images.unsplash.com/photo-1634141613544-001d33883517?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"}
-                    alt={"Picture of " + selectedMeal.name}
+                    alt={"Picture of " + selectedMeal?.name}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 75vw, 50vw"
                     className="object-cover opacity-40 dark:opacity-40"
                   />
                 </div>
+
 
                 <DialogTitle>
                   <div className="absolute inset-0 flex flex-col justify-end p-2 mb-1">

@@ -1,5 +1,6 @@
-import {CalendarCheck, Globe2, Utensils } from 'lucide-react';
+import { CalendarCheck, Globe2, Utensils } from 'lucide-react';
 import React from 'react';
+import Image from 'next/image';
 
 const Hero = () => {
   return (

@@ -1,10 +1,8 @@
-import React, { useRef } from "react";
+import React from "react";
 import { Printer, ShoppingBasket, NotepadText } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "../ui/checkbox";
-
-
 
 // Mapping for category emojis
 const categoryEmojis: { [key: string]: string } = {
@@ -32,7 +30,7 @@ interface IIngredient {
   name: string;
   quantity: number;
   unit: string;
-  section: string;  // Added category field to each ingredient
+  section: string;
 }
 
 interface SidebarProps {
@@ -40,51 +38,48 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
-  const printRef = useRef<HTMLDivElement>(null);
-
   const handlePrint = () => {
-    if (printRef.current) {
-      const printWindow = window.open("", "_blank");
-      if (printWindow) {
-        printWindow.document.write(`
-          <html>
-            <head>
-              <title>Grocery List</title>
-              <style>
-                body { font-family: Arial, sans-serif; padding: 20px; }
-                h2 { text-align: center; }
-                ul { list-style-type: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-                li { padding: 5px 0; border-bottom: 1px solid #ddd; display: flex; align-items: center; }
-                input { margin-right: 10px; }
-                .print-btn { margin-top: 20px; display: flex; justify-content: center; }
-                button { background-color: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; font-size: 16px; }
-                button:hover { background-color: #0056b3; }
-              </style>
-            </head>
-            <body>
-              <h2>🛒 Grocery List (1 person)</h2>
-              <ul>
-                ${groceryList
-                  .map(item => `<li><input type='checkbox'> ${Math.ceil(item.quantity)} ${item.unit} of ${item.name}</li>`)
-                  .join("")}
-              </ul>
-              <div class='print-btn'>
-                <button onclick='window.print()'>Print Again</button>
-              </div>
-              <script>window.print();</script>
-            </body>
-          </html>
-        `);
-        printWindow.document.close();
-      }
-    }
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) return; // Evita erro caso a pop-up seja bloqueada
+
+    const content = `
+      <html>
+        <head>
+          <title>Grocery List</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            h2 { text-align: center; }
+            ul { list-style-type: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            li { padding: 5px 0; border-bottom: 1px solid #ddd; display: flex; align-items: center; }
+            input { margin-right: 10px; }
+            .print-btn { margin-top: 20px; display: flex; justify-content: center; }
+            button { background-color: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; font-size: 16px; }
+            button:hover { background-color: #0056b3; }
+          </style>
+        </head>
+        <body>
+          <h2>🛒 Grocery List (1 person)</h2>
+          <ul>
+            ${groceryList
+              .map(item => `<li><input type='checkbox'> ${Math.ceil(item.quantity)} ${item.unit} of ${item.name}</li>`)
+              .join("")}
+          </ul>
+          <div class='print-btn'>
+            <button onclick='window.print()'>Print Again</button>
+          </div>
+          <script>window.print();</script>
+        </body>
+      </html>
+    `;
+
+    printWindow.document.open();
+    printWindow.document.write(content);
+    printWindow.document.close();
   };
 
-  // Group the ingredients by category
+  // Agrupar os ingredientes por categoria
   const groupedIngredients = groceryList.reduce((acc, item) => {
-    if (!acc[item.section]) {
-      acc[item.section] = [];
-    }
+    if (!acc[item.section]) acc[item.section] = [];
     acc[item.section].push(item);
     return acc;
   }, {} as { [key: string]: IIngredient[] });

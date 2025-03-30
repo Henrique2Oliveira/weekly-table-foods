@@ -59,9 +59,6 @@ export const metadata: Metadata = {
       "https://opengraph.b-cdn.net/production/images/66076d7b-8a56-4089-bb35-40efb142f143.jpg?token=q-BbG3TSVFsZlwfzj0C_3Jkwdp4mef9VzNkMuwdOV7A&height=800&width=1200&expires=33278483756",
     ],
   },
-    other: {
-    "p:domain_verify": "44458c78f9096e6ce36dba4ef461e283",
-  },
 };
 
 

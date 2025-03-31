@@ -361,10 +361,10 @@ const Table = () => {
             <tbody>
               {["breakfast", "lunch", "dinner"].map((mealType, rowIndex) => (
                 <tr key={rowIndex} className="bg-white dark:sm:bg-[#333333] dark:bg-[#363636] ">
-                  <td className="sm:bg-[#F9F8F6] dark:sm:bg-[#252525] bg-[#ffffff] dark:bg-[#363636] border-b-1 p-0 sm:p-4 border-[#F5EFE9] dark:border-[#313131] font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] dark:hover:bg-[#2d2e2d]  sm:whitespace-nowrap sm:rotate-0 -rotate-90"
+                  <td className=" sm:bg-[#F9F8F6] dark:sm:bg-[#252525] bg-[#ffffff] dark:bg-[#363636] border-b-1 p-0 sm:p-4 border-[#F5EFE9] dark:border-[#313131] font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] dark:hover:bg-[#2d2e2d]  sm:whitespace-nowrap sm:rotate-0 -rotate-90"
                     onClick={() => handleRowUpdate(mealType as "breakfast" | "lunch" | "dinner")}>
 
-                    {mealType.charAt(0).toUpperCase() + mealType.slice(1)}
+                 {mealType.charAt(0).toUpperCase() + mealType.slice(1)} <RefreshCw size={14}  className="inline"/>
 
                   </td>
                   {weeklyMealPlan.map((dayPlan, colIndex) => {

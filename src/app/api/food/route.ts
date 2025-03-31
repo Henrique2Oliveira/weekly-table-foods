@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
     
     let calorieFilter = {};
     if (calories > 0) {
-      const minCalories = Math.floor((calories / 3) * 0.7);
+      const minCalories = Math.floor((calories / 3) * 0.8);
       const maxCalories = Math.ceil((calories / 3) * 1.2);
       calorieFilter = { calories: { $gte: minCalories, $lte: maxCalories } };
     }

@@ -39,9 +39,9 @@ const Hero = () => {
           </div>
         </div>
         <p className="text-black dark:text-white text-[1.1rem] sm:text-[1.3rem] mt-5 ml-1 font-medium">
-          🥗 Fresh Week,
-          🔥 Fresh Start,
-          👊 New <span className='text-[1.3rem] sm:text-[1.5rem]'>You!</span>
+          <span className='inline-block mr-2'> 🥗 Fresh Week, </span>
+          <span className='inline-block mr-2'> 🔥 Fresh Start, </span>
+          <span className='inline-block mr-2'> 👊 New <span className='text-[1.3rem] sm:text-[1.5rem]'>You!</span></span>
         </p>
 
       </section>

@@ -14,7 +14,7 @@ const benefits = [
 
 const BenefitsGrid: React.FC = () => {
   return (
-    <div className="relative py-16 overflow-hidden">
+    <div className="relative py-16 overflow-hidden" translate='yes'>
       {/* Colorful background elements */}
       <div className=" relative z-10 mx-auto px-4 animate-fade-up delay-300">
         <h2 className="text-3xl font-medium text-center mb-10">Benefits of Meal Planning</h2>

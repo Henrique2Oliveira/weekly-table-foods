@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { FoodCardProps } from '@/lib/utils/types';
 import { track } from '@vercel/analytics';
 import { Slider } from "../ui/slider";
-import { Cherry, Clock, Fish, Flame, Leaf, RefreshCw, Utensils, X, Youtube } from "lucide-react";
+import { Cherry, Clock, Fish, Flame, Leaf, RefreshCw, ThumbsDown, ThumbsUp, Utensils, X, Youtube } from "lucide-react";
 import Sidebar from "../grocerySideBar/GrocerySideBar";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -233,7 +233,11 @@ const Table = () => {
     <div>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-[550px] max-w-[96vw] max-h-[520px] sm:max-h-[800px] p-0 overflow-hidden bg-[#2e2e2e] dark:bg-[#2d2c2c] border-0" aria-describedby="New Pop-up Meal Card with details">
-          <DialogClose className="absolute right-3 top-3 z-50 rounded-full bg-white/90 dark:bg-black/90 p-1.5 shadow-sm">
+          <span className="absolute inline-block z-50 top-3 left-3">
+            <Button className="bg-matcha-400 w-2 h-6 ml-1 mr-2 focus:bg-black hover:cursor-pointer"><ThumbsUp size={12} className="text-green-100" /></Button>
+            <Button className="bg-sakura-400  w-2 h-6 focus:bg-black hover:cursor-pointer"><ThumbsDown size={12} className="text-sakura-100 " /></Button>
+          </span>
+          <DialogClose className="absolute right-3 top-3 z-50 rounded-full bg-white/90 dark:bg-black/90 p-1.5 shadow-sm hover:cursor-pointer">
             <X className="h-4 w-4" />
           </DialogClose>
           {selectedMeal ? (
@@ -251,12 +255,16 @@ const Table = () => {
 
 
                 <DialogTitle>
-                  <div className="absolute inset-0 flex flex-col justify-end p-2 mb-1">
+                  <div className="absolute inset-0 flex flex-col justify-end items-center p-2 mb-1">
                     <div className="flex items-center gap-2 mb-2 ml-2 max-[330px]:mb-0">
                       <span className="text-white/90 text-[0.8rem] sm:text-[1rem] max-[330]:text-[0.5rem] px-2 py-0.5 bg-black/20 rounded-full flex items-center gap-1">{getTypeIcon(selectedMeal.type)}{selectedMeal.type}</span>
                       {selectedMeal.origin != "other" && <span className="text-white/90 text-[0.8rem] sm:text-[1rem] max-[330]:text-[0.5rem] px-2 py-1.5 bg-black/20 rounded-full first-letter:capitalize">{selectedMeal.origin}</span>}
+
                     </div>
-                    <p className="text-[1.3rem] sm:text-[1.8rem] max-[330px]:text-[0.8rem] p-3 font-medium text-white ">{selectedMeal.name}</p>
+                    <p className="text-[1.3rem] sm:text-[1.8rem] max-[330px]:text-[0.8rem] p-3 font-medium text-white ">
+                      {selectedMeal.name}
+
+                    </p>
                     <div>
                       <div className="mb-2 sm:mb-6">
                         <div className=" flex row flex-wrap justify-start sm:justify-around sm:gap-2 sm:grid sm:grid-cols-5 gap-2 text-center  ">
@@ -364,7 +372,7 @@ const Table = () => {
                   <td className=" sm:bg-[#F9F8F6] dark:sm:bg-[#252525] bg-[#ffffff] dark:bg-[#363636] border-b-1 p-0 sm:p-4 border-[#F5EFE9] dark:border-[#313131] font-medium text-center hover:cursor-pointer hover:bg-[#e9e9e9] dark:hover:bg-[#2d2e2d]  sm:whitespace-nowrap sm:rotate-0 -rotate-90"
                     onClick={() => handleRowUpdate(mealType as "breakfast" | "lunch" | "dinner")}>
 
-                 {mealType.charAt(0).toUpperCase() + mealType.slice(1)} <RefreshCw size={14}  className="inline"/>
+                    {mealType.charAt(0).toUpperCase() + mealType.slice(1)} <RefreshCw size={14} className="inline" />
 
                   </td>
                   {weeklyMealPlan.map((dayPlan, colIndex) => {

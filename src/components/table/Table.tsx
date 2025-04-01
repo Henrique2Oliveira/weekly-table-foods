@@ -225,7 +225,7 @@ const Table = () => {
     if (savedGroceryList) {
       setGroceryItems(JSON.parse(savedGroceryList));
     }
-
+    updateGroceryList();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -233,10 +233,16 @@ const Table = () => {
     <div>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-[550px] max-w-[96vw] max-h-[520px] sm:max-h-[800px] p-0 overflow-hidden bg-[#2e2e2e] dark:bg-[#2d2c2c] border-0" aria-describedby="New Pop-up Meal Card with details">
+          {/* This is only asthetic no functional */}
           <span className="absolute inline-block z-50 top-3 left-3">
-            <Button className="bg-matcha-400 w-2 h-6 ml-1 mr-2 focus:bg-black hover:cursor-pointer"><ThumbsUp size={12} className="text-green-100" /></Button>
-            <Button className="bg-sakura-400  w-2 h-6 focus:bg-black hover:cursor-pointer"><ThumbsDown size={12} className="text-sakura-100 " /></Button>
+            <Button className="bg-matcha-400 w-6 h-6 ml-1 mr-2  focus:scale-115 active:scale-100 transition-transform duration-100 hover:cursor-pointer">
+              <ThumbsUp size={12} className="text-green-100" />
+            </Button>
+            <Button className="bg-sakura-400 w-6 h-6  focus:scale-115 active:scale-100 transition-transform duration-100 hover:cursor-pointer">
+              <ThumbsDown size={12} className="text-sakura-100" />
+            </Button>
           </span>
+          
           <DialogClose className="absolute right-3 top-3 z-50 rounded-full bg-white/90 dark:bg-black/90 p-1.5 shadow-sm hover:cursor-pointer">
             <X className="h-4 w-4" />
           </DialogClose>

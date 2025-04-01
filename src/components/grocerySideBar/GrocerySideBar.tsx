@@ -98,12 +98,15 @@ const Sidebar: React.FC<SidebarProps> = ({ groceryList }) => {
           <SheetTitle className="text-2xl">
             <ShoppingBasket size={30} className="inline-block mr-2" /> Grocery List
           </SheetTitle>
-          {groceryList.length > 0 && (
+          {groceryList.length > 0 ? (
             <Button onClick={handlePrint} className="mt-4 flex items-center gap-2 bg-blue-500">
               <Printer size={20} />
               Print
-            </Button>
-          )}
+            </Button> ):
+            <p>
+              Your grocery list is empty!
+            </p>
+          }
         </SheetHeader>
 
         {Object.entries(groupedIngredients).map(([section, items]) => (

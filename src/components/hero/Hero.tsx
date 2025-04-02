@@ -16,7 +16,7 @@ const Hero = () => {
         </h2>
 
         {/* Problem Awareness & Value Proposition */}
-        <p className="text-[#616161] font-medium text-[1rem] sm:text-[1.1rem] md:text-[1.2rem] dark:text-gray-400 mt-2">
+        <p className="text-[#616161] font-medium text-[0.58rem] sm:text-[1.1rem] md:text-[1.2rem] dark:text-gray-400 mt-2">
           Imagine opening your fridge and knowing EXACTLY what’s for breakfast,<br/> lunch, and dinner—WITHOUT stressing, overspending, or eating junk.
         </p>
 

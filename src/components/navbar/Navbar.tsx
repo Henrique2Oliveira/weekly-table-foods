@@ -5,7 +5,7 @@ import ThemeToggle from '../themeToggleDark/ThemeToggle';
 
 const Navbar = () => {
   return (
-    <header className='w-full flex flex-row justify-center gap-3 p-6 pt-15 sm:pt-10'>
+       <header className="w-full flex flex-row justify-center items-center gap-4 px-6 py-4 bg-white dark:bg-gray-900 shadow-md">
       <Link href="/"aria-label="HomePage Link (Icon)">
         <ChefHat
           className='w-14 h-14 p-1.5 bg-gradient-to-r text-black dark:text-black from-blue-300 to-cyan-400 rounded-2xl dark:from-blue-500 dark:to-cyan-600'

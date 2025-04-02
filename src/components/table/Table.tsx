@@ -400,7 +400,7 @@ const Table = () => {
                           whileHover={{ scale: 1.05 }}
                         >
                           <>
-                            {isLoading || isFetching ? (
+                            {isLoading || isFetching || meal === null ? (
                               <div className="
                                 flex text-center justify-center items-center font-normal text-[1.1rem] w-33 h-39 sm:h-31 sm:w-40 duration-400 ">
                                 Loading...

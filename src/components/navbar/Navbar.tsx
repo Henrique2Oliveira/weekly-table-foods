@@ -15,7 +15,7 @@ const Navbar = () => {
       <Link href="/" aria-label="HomePage Link">
         <div className='flex flex-col justify-center'>
           <h1 className='font-bold text-[1.3rem] sm:text-3xl text-gray-900 dark:text-white'>Weekly Table Foods</h1>
-          <h2 className='text-gray-600 dark:text-gray-400 text-[0.6rem]  sm:text-1xl'>Global flavors, simple meal planning</h2>
+          <h2 className='text-gray-600 dark:text-gray-400 text-[0.6rem] sm:text-[1rem]'>Global flavors, simple meal planning</h2>
         </div>
       </Link>
       <ThemeToggle />

@@ -1,51 +1,47 @@
-import { CalendarCheck, Globe2, Utensils } from 'lucide-react';
+
 import React from 'react';
 
 const Hero = () => {
   return (
     <div className='flex row'>
       <section className="flex flex-col align-middle text-left gap-4 pb-25 pt-5 px-5 mt-8" translate="yes">
-        {/* Problem Statement - Concise */}
-        <p className="text-cyan-600 font-light text-[1.2rem] sm:text-[1.4rem] md:text-[1.6rem]">
-          Tired of last-minute meal decisions?
+        {/* Attention-Grabbing Hook */}
+        <p className="text-gray-700-500 font-bold text-[1.1rem] sm:text-[1.2rem] md:text-[1.3rem]">
+        👉 You&apos;re wasting HOURS every week thinking about what to eat...
         </p>
 
         {/* Main Headline - Solution */}
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-light leading-tight">
-          <span className='inline-block'>Plan Smarter,</span>  <span className='inline-block'>Eat Better,</span> <br /> Stay Consistent
+        <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-black dark:text-white">
+          No More Guesswork. <br /> No More Stress. <br /> Just Effortless Meals.
         </h2>
 
-        {/* Value Proposition - What It Does */}
-        <p className="text-[#616161] font-light text-[1rem] sm:text-[1.1rem] md:text-[1.2rem] dark:text-gray-400 mt-2">
-          Save time, stay on track, and enjoy delicious meals every day.
-          <br />Our effortless meal planner helps you create <i>balanced</i> and <i>goal-driven</i> menus in <span className='text-black dark:text-white'>minutes.</span>
+        {/* Problem Awareness & Value Proposition */}
+        <p className="text-[#616161] font-medium text-[1rem] sm:text-[1.1rem] md:text-[1.2rem] dark:text-gray-400 mt-2">
+          Imagine opening your fridge and knowing EXACTLY what’s for breakfast,<br/> lunch, and dinner—WITHOUT stressing, overspending, or eating junk.
         </p>
 
-        {/* Highlight Features */}
-        <div className="flex flex-col gap-3 text-[#616161] font-light text-[1rem] sm:text-[1.1rem] md:text-[1.2rem] dark:text-gray-400">
+        {/* Key Benefits */}
+        <div className="flex flex-col gap-3 text-[#616161] font-medium text-[1rem] sm:text-[1.1rem] md:text-[1.2rem] dark:text-gray-400">
           <div className="flex items-center gap-3">
-            <Utensils className="text-cyan-600 w-6 h-6" />
-            <span>Personalized meal suggestions</span>
+            <span>🔥 Plan your meals in minutes.</span>
           </div>
 
           <div className="flex items-center gap-3">
-            <CalendarCheck className="text-cyan-600 w-6 h-6" />
-            <span>Easy weekly planning</span>
+
+            <span>👀 Organize your grocery list automatically.</span>
           </div>
 
           <div className="flex items-center gap-3">
-            <Globe2 className="text-cyan-600 w-6 h-6" />
-            <span>Global flavors at your fingertips</span>
+
+            <span>💡 Stay consistent without thinking about it.</span>
           </div>
         </div>
-        <p className="text-black dark:text-white text-[1.1rem] sm:text-[1.3rem] mt-5 ml-1 font-medium">
-          <span className='inline-block mr-2'> 🥗 Fresh Week, </span>
-          <span className='inline-block mr-2'> 🔥 Fresh Start, </span>
-          <span className='inline-block mr-2'> 👊 New <span className='text-[1.3rem] sm:text-[1.5rem]'>You!</span></span>
+
+        {/* Call to Action */}
+        <p className="text-white dark:text-white text-[1.2rem] sm:text-[1.4rem] mt-5 font-bold text-center bg-cyan-600 dark:bg-cyan-600 py-3 px-5 rounded-lg shadow-lg">
+          🚀 People are already saving time, money, and getting in their best shape.<br />
         </p>
-
       </section>
-
     </div>
   );
 };

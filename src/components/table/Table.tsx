@@ -238,7 +238,7 @@ const Table = () => {
             <Button className="bg-matcha-400 w-6 h-6 ml-1 mr-2  focus:scale-115 active:scale-100 transition-transform duration-100 hover:cursor-pointer">
               <ThumbsUp size={12} className="text-green-100" />
             </Button>
-            <Button className="bg-sakura-400 w-6 h-6  focus:scale-115 active:scale-100 transition-transform duration-100 hover:cursor-pointer">
+            <Button onClick={() => handleMealClick(colIndex, mealType as "breakfast" | "lunch" | "dinner")} className="bg-sakura-400 w-6 h-6  focus:scale-115 active:scale-100 transition-transform duration-100 hover:cursor-pointer">
               <ThumbsDown size={12} className="text-sakura-100" />
             </Button>
           </span>

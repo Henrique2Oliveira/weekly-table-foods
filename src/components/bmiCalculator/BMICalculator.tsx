@@ -72,7 +72,7 @@ const BMICalculator: React.FC = () => {
 
 
   return (
-    <div className="container mx-auto px-4 py-14 animate-fade-up dark:text-white">
+    <div className="container mx-auto px-4 pb-8 animate-fade-up dark:text-white">
       <div className="max-w-4xl mx-auto p-8 md:p-10 ">
         <div className="flex items-center justify-center mb-6">
           <Calculator className="h-8 w-8 text-sakura-500 mr-3 dark:text-sakura-400" />

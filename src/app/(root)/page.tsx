@@ -14,9 +14,9 @@ export default function Home() {
     <div className="flex justify-center flex-col gap-1 min-h-screen ">
       <Container>
         <Hero />
+        <BMICalculator />
         <TableTitleDate />
         <Table />
-        <BMICalculator />
         <HowItWorks />
         <BenefitsGrid />
         <ProblemCTA />

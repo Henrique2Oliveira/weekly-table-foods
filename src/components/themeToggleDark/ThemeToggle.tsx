@@ -33,7 +33,7 @@ export default function ThemeToggle() {
       aria-label="dark-theme-button"
       className="p-2 rounded-lg transition-all bg-gray-200 dark:bg-gray-800 max-h-12 hover:cursor-pointer"
     >
-      {theme === "dark" ? <Sun className="w-6 h-6" /> : <Moon className="w-6 h-6" />}
+      {theme === "dark" ? <Sun className="sm:w-6 sm:h-6 h-5 w-5" /> : <Moon className="sm:w-6 sm:h-6 h-5 w-5" />}
     </button>
   );
 }

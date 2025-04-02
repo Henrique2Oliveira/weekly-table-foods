@@ -4,7 +4,7 @@ import React from 'react';
 const Hero = () => {
   return (
     <div className='flex row'>
-      <section className="flex flex-col align-middle text-left gap-4 pb-25 pt-5 px-5 mt-8" translate="yes">
+      <section className="flex flex-col align-middle text-left gap-4 pb-10 pt-5 px-5 mt-8" translate="yes">
         {/* Attention-Grabbing Hook */}
         <p className="text-gray-700-500 font-bold text-[1.1rem] sm:text-[1.2rem] md:text-[1.3rem]">
         👉 You&apos;re wasting HOURS every week thinking about what to eat...

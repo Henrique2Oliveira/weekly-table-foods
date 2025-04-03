@@ -12,7 +12,7 @@ const Hero = () => {
 
         {/* Main Headline - Solution */}
         <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-black dark:text-white">
-          No More Guesswork. <br /> No More Stress. <br /> Just Effortless Meals.
+          No More Stress. <br />
         </h2>
 
         {/* Problem Awareness & Value Proposition */}

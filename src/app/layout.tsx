@@ -70,7 +70,9 @@ export default function RootLayout({
     <html lang="en" className="notranslate" translate="no">
       <body className={`${playpen_sans.className} antialiased max-w-8xl`}>
         <Navbar />
-        {children}
+        <main>
+          {children}
+        </main>
         <Toaster />
         <CookieBanner />
         <ConsentScripts />

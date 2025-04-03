@@ -37,7 +37,7 @@ const Hero = () => {
 
         {/* Call to Action */}
         <p className="text-white dark:text-white text-[1.2rem] sm:text-[1.4rem] mt-5 font-bold text-center bg-cyan-600 dark:bg-cyan-600 py-3 px-5 rounded-lg shadow-lg">
-          🥗🥑 People are already saving time, money, and getting in their best shape. 🚀🥙<br />
+          🥗+📝= Results<br />
         </p>
       </section>
     </div>

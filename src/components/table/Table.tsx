@@ -52,7 +52,7 @@ const getMultipleMeals = async (category: "breakfast" | "lunch" | "dinner", size
 
 const Table = () => {
 
-  const [sliderValue, setSliderValue] = useState(2000); // Initial value
+  const [sliderValue, setSliderValue] = useState(1400); // Initial value
   const [loadingMeals, setLoadingMeals] = useState<{ [key: string]: boolean }>({});
   const [isFetching, setIsFetching] = useState(false);
   const [groceryItems, setGroceryItems] = useState<GroceryItem[]>([]);
@@ -389,7 +389,7 @@ const Table = () => {
               <Slider
                 className="w-50 mx-4"
                 aria-label="Calories Slider Range"
-                defaultValue={[2000]}
+                defaultValue={[1400]}
                 max={2900}
                 min={1000}
                 step={20}

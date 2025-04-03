@@ -22,24 +22,22 @@ const Hero = () => {
 
         {/* Key Benefits */}
         <div className="flex flex-col gap-3 text-[#616161] font-medium text-[1rem] sm:text-[1.1rem] md:text-[1.2rem] dark:text-gray-400">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3  ml-4">
             <span>🔥 Plan your meals in minutes.</span>
           </div>
 
-          <div className="flex items-center gap-3">
-
+          <div className="flex items-center gap-3  ml-4">
             <span>👀 Organize your grocery list automatically.</span>
           </div>
 
-          <div className="flex items-center gap-3">
-
+          <div className="flex items-center gap-3  ml-4">
             <span>💡 Stay consistent without thinking about it.</span>
           </div>
         </div>
 
         {/* Call to Action */}
         <p className="text-white dark:text-white text-[1.2rem] sm:text-[1.4rem] mt-5 font-bold text-center bg-cyan-600 dark:bg-cyan-600 py-3 px-5 rounded-lg shadow-lg">
-          🚀 People are already saving time, money, and getting in their best shape.<br />
+          🥗🥑 People are already saving time, money, and getting in their best shape. 🚀🥙<br />
         </p>
       </section>
     </div>

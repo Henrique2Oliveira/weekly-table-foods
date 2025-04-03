@@ -384,6 +384,9 @@ const Table = () => {
 
           <div>
 
+            <p className="text-center pr-5 text-gray-600 dark:text-gray-400" translate="yes">
+              Daily Calorie Goal: <span className="text-black dark:text-white">{sliderValue}</span>
+            </p>
             <div className="flex flex-row items-center" >
               <Flame color="#f2cf68" fill="#f2cf68" size={19} />
               <Slider
@@ -398,9 +401,6 @@ const Table = () => {
               <Flame color="#f2cf68" fill="#f2cf68" size={40} />
 
             </div>
-            <p className="text-center pr-5 text-gray-600 dark:text-gray-400" translate="yes">
-              Daily Calorie Goal: <span className="text-black dark:text-white">{sliderValue}</span>
-            </p>
           </div>
           <Sidebar groceryList={groceryItems} />
         </div>

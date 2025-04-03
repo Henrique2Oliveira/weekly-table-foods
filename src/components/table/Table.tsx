@@ -357,6 +357,53 @@ const Table = () => {
 
 
         <div className="max-w-[100vw] mx-auto overflow-x-auto">
+          <div className="flex sm:flex-row flex-col items-center justify-center mt-5 gap-4">
+          <div className="inline-block">
+            <motion.button
+              onClick={fetchMeals}
+              disabled={isFetching}
+              whileHover={{ scale: 1.1 }}
+              className={`py-2 px-4 mx-2 rounded-full text-white cursor-pointer transition ${isFetching ? "bg-green-500 cursor-not-allowed" : "bg-green-500 hover:bg-green-400"
+                }`}
+              translate="yes"
+              whileTap={{ scale: isFetching ? 1 : 0.9 }}
+            >
+              {isFetching ? "Loading..." : "New Plan"}
+            </motion.button>
+
+            <motion.button
+              onClick={handleSavePlan}
+              className="py-2 px-4 mx-2 rounded-full bg-sakura-500 hover:bg-sakura-400 text-white cursor-pointer transition"
+              translate="yes"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+            >
+              Save Plan
+            </motion.button>
+          </div>
+
+          <div>
+
+            <div className="flex flex-row items-center" >
+              <Flame color="#f2cf68" fill="#f2cf68" size={19} />
+              <Slider
+                className="w-50 mx-4"
+                aria-label="Calories Slider Range"
+                defaultValue={[2000]}
+                max={2900}
+                min={1000}
+                step={20}
+                onValueChange={(value) => setSliderValue(value[0])} // Extracts the first value
+              />
+              <Flame color="#f2cf68" fill="#f2cf68" size={40} />
+
+            </div>
+            <p className="text-center pr-5 text-gray-600 dark:text-gray-400" translate="yes">
+              Daily Calorie Goal: <span className="text-black dark:text-white">{sliderValue}</span>
+            </p>
+          </div>
+          <Sidebar groceryList={groceryItems} />
+        </div>
           <table className="mx-auto my-5 max-w-1 p-145">
             <thead>
               <tr className="bg-[#F3F8F3] dark:bg-[#212121]">
@@ -451,54 +498,7 @@ const Table = () => {
           </table>
         </div>
 
-        <div className="flex sm:flex-row flex-col items-center justify-center mt-5 gap-4">
-
-          <div className="inline-block">
-            <motion.button
-              onClick={fetchMeals}
-              disabled={isFetching}
-              whileHover={{ scale: 1.1 }}
-              className={`py-2 px-4 mx-2 rounded-full text-white cursor-pointer transition ${isFetching ? "bg-green-500 cursor-not-allowed" : "bg-green-500 hover:bg-green-400"
-                }`}
-              translate="yes"
-              whileTap={{ scale: isFetching ? 1 : 0.9 }}
-            >
-              {isFetching ? "Loading..." : "New Plan"}
-            </motion.button>
-
-            <motion.button
-              onClick={handleSavePlan}
-              className="py-2 px-4 mx-2 rounded-full bg-sakura-500 hover:bg-sakura-400 text-white cursor-pointer transition"
-              translate="yes"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              Save Plan
-            </motion.button>
-          </div>
-
-          <div>
-
-            <div className="flex flex-row items-center" >
-              <Flame color="#f2cf68" fill="#f2cf68" size={19} />
-              <Slider
-                className="w-50 mx-4"
-                aria-label="Calories Slider Range"
-                defaultValue={[2000]}
-                max={2900}
-                min={1000}
-                step={20}
-                onValueChange={(value) => setSliderValue(value[0])} // Extracts the first value
-              />
-              <Flame color="#f2cf68" fill="#f2cf68" size={40} />
-
-            </div>
-            <p className="text-center pr-5 text-gray-600 dark:text-gray-400" translate="yes">
-              Daily Calorie Goal: <span className="text-black dark:text-white">{sliderValue}</span>
-            </p>
-          </div>
-          <Sidebar groceryList={groceryItems} />
-        </div>
+        
       </Dialog >
     </div >
   );

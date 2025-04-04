@@ -1,10 +1,11 @@
-// import BenefitsGrid from "@/components/benefitsGrid/BenefitsGrid";
+import BenefitsGrid from "@/components/benefitsGrid/BenefitsGrid";
 import BMICalculator from "@/components/bmiCalculator/BMICalculator";
 import Container from "@/components/containerProps/Container";
 import FeedbackForm from "@/components/feedbackForum/FeedbackForum";
 import Hero from "@/components/hero/Hero";
+import HowItWorks from "@/components/howItWorks/HowItWorks";
 // import HeroSection from "@/components/heroTextChanger/HeroTextChanger";
-// import HowItWorks from "@/components/howItWorks/HowItWorks";
+
 import ProblemCTA from "@/components/problemCTA/ProblemCTA";
 import Table from "@/components/table/Table";
 import TableTitleDate from "@/components/tableTitleDate/TableTitleDate";
@@ -19,6 +20,8 @@ export default function Home() {
         <Table />
 
         <ProblemCTA />
+        <BenefitsGrid />
+        <HowItWorks />
         <FeedbackForm />
         {/* <HeroSection /> */}
       </Container>

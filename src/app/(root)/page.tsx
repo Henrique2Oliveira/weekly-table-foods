@@ -4,7 +4,7 @@ import Container from "@/components/containerProps/Container";
 import FeedbackForm from "@/components/feedbackForum/FeedbackForum";
 import Hero from "@/components/hero/Hero";
 import HowItWorks from "@/components/howItWorks/HowItWorks";
-// import HeroSection from "@/components/heroTextChanger/HeroTextChanger";
+import HeroSection from "@/components/heroTextChanger/HeroTextChanger";
 
 import ProblemCTA from "@/components/problemCTA/ProblemCTA";
 import Table from "@/components/table/Table";
@@ -23,7 +23,7 @@ export default function Home() {
         <BenefitsGrid />
         <HowItWorks />
         <FeedbackForm />
-        {/* <HeroSection /> */}
+        <HeroSection />
       </Container>
     </div>
   );

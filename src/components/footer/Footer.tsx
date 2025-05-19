@@ -15,7 +15,9 @@ const Footer = () => {
         {/* Right Section - Copyright */}
         <div className="text-center text-sm">
           <p>Made with ❤️ and ☕️</p>
-          <p className="mt-2">Weekly Table Foods © {new Date().getFullYear()}</p>
+          <p className="mt-2">
+            Copyright &copy; {new Date().getFullYear()} Weekly Table Foods. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

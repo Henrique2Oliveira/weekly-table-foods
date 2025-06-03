@@ -1,13 +1,14 @@
 
 import React from 'react';
+import Image from 'next/image';
 
 const Hero = () => {
   return (
-    <div className='flex row '>
+    <div className='flex flex-col-reverse md:flex-row '>
       <section className="flex flex-col items-center sm:items-baseline align-middle text-left gap-4 pb-10 pt-5 px-5 mt-8 max-w-[100vw]" translate="yes">
         {/* Attention-Grabbing Hook */}
         <p className="text-gray-700-500 font-bold text-[0.8rem] sm:text-[1.2rem] md:text-[1.3rem]">
-        😱 You&apos;re wasting HOURS every week <br/> thinking about what to eat...
+          😱 You&apos;re wasting HOURS every week <br /> thinking about what to eat...
         </p>
 
         {/* Main Headline - Solution */}
@@ -17,7 +18,7 @@ const Hero = () => {
 
         {/* Problem Awareness & Value Proposition */}
         <p className="text-[#616161] font-medium text-[0rem] sm:mb-10 sm:text-[1.1rem] md:text-[1.2rem] dark:text-gray-400 mt-2">
-          Imagine opening your fridge and knowing EXACTLY what’s for breakfast,<br/> lunch, and dinner—WITHOUT stressing, overspending, or eating junk.
+          Imagine opening your fridge and knowing EXACTLY what’s for breakfast,<br /> lunch, and dinner—WITHOUT stressing, overspending, or eating junk.
         </p>
 
         {/* Key Benefits */}
@@ -38,9 +39,10 @@ const Hero = () => {
         {/* Call to Action */}
         <p className="text-white dark:text-white text-[1.2rem] sm:text-[1.4rem] mt-5 font-bold text-center bg-cyan-600 dark:bg-cyan-600 py-3 px-5 rounded-lg shadow-lg">
           🥗+📝= Results<br />
-          
+
         </p>
       </section>
+      <Image alt="hero image cover" src="/images/hero.png" width={500} height={500} className='sm:flex sm:justify-center sm:align-middle sm:rounded-3xl sm:m-8 sm:shadow-2xl h:5 sm:h-1/3 w-auto' />
     </div>
   );
 };
